@@ -8,6 +8,12 @@ AdShh is an experimental local audio utility with a native tray interface, media
 
 [Русская версия](README.md) · [Acceptance results](RC1-ACCEPTANCE.md) · [Security](SECURITY.md) · [Release checklist](RELEASE_CHECKLIST.md)
 
+## Product film
+
+[![Watch the AdShh product film](docs/media/product-film-poster.jpg)](https://klavinws-star.github.io/AdShh/#product-film)
+
+45-second recording of the actual application with Russian captions, showing muting, audio restoration, settings, media controls and statistics. [Watch with sound](https://klavinws-star.github.io/AdShh/#product-film).
+
 ## Explore the project
 
 [Architecture](docs/architecture/overview.md) · [Development milestones](docs/development/milestones.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)

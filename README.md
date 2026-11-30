@@ -12,6 +12,12 @@
 
 [Архитектура](docs/architecture/overview.md) · [История разработки](docs/development/milestones.md) · [Тестирование](RC1-ACCEPTANCE.md) · [Roadmap](ROADMAP.md)
 
+## Видеопрезентация
+
+[![Посмотреть видеопрезентацию AdShh](docs/media/product-film-poster.jpg)](https://klavinws-star.github.io/AdShh/#product-film)
+
+45 секунд реальной демонстрации: автоматическое заглушение, возвращение звука, настройки, медиаконтроллер и статистика. [Смотреть со звуком](https://klavinws-star.github.io/AdShh/#product-film).
+
 ## Приложение
 
 <table><tr><td width="38%"><img src="docs/media/desktop-idle.png" alt="Реальный интерфейс AdShh RC 1" width="100%"></td><td><strong>Тишина вместо рекламы</strong><p>Управление системным звуком без пропуска рекламы.</p><ul><li>Компактная нативная панель.</li><li>Работа в фоне.</li><li>Медиаконтроллер.</li><li>Локальная статистика.</li></ul><p>Слева реальный скриншот RC 1. Баннер выше — демонстрация.</p></td></tr></table>
