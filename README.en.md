@@ -1,52 +1,129 @@
-[![AdShh - More music. Less noise.](docs/media/adshh-animated.svg)](https://klavinws-star.github.io/AdShh/)
+<div align="center">
 
-[**Download Windows x64**](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip) · [Interactive demo](https://klavinws-star.github.io/AdShh/) · [Русский](README.md)
+[![AdShh — More music. Less noise.](docs/media/adshh-animated.svg)](https://klavinws-star.github.io/AdShh/)
 
-**2.0.0-rc.1 · Windows desktop · Experimental pre-release**
+## Let the music play. Let the noise fade.
 
-AdShh is an experimental local audio utility with a native tray interface, media controls, album artwork, a customizable mascot and audio-session diagnostics. The current build also includes automatic ad muting for Spotify and an optional browser extension. It does not skip ads, request Spotify credentials or send listening history to a server.
+AdShh is a native Windows audio companion that mutes Spotify ad breaks<br>
+and restores audio when music resumes.
 
-[Русская версия](README.md) · [Acceptance results](RC1-ACCEPTANCE.md) · [Security](SECURITY.md) · [Release checklist](RELEASE_CHECKLIST.md)
+**[Download AdShh](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip)** &nbsp; · &nbsp; **[Interactive demo](https://klavinws-star.github.io/AdShh/)**
 
-## Product film
+<sub>2.0 RC 1 &nbsp; / &nbsp; Windows 11 x64 (tested) &nbsp; / &nbsp; 5.7 MB &nbsp; / &nbsp; Preview</sub>
+
+[Русский](README.md) &nbsp; · &nbsp; [Architecture](docs/architecture/overview.md) &nbsp; · &nbsp; [Development milestones](docs/development/milestones.md)
+
+</div>
+
+<br>
+
+## 01 / In action
 
 [![Watch the AdShh product film](docs/media/product-film-poster.jpg)](https://klavinws-star.github.io/AdShh/#product-film)
 
-45-second recording of the actual application with Russian captions, showing muting, audio restoration, settings, media controls and statistics. [Watch with sound](https://klavinws-star.github.io/AdShh/#product-film).
+<div align="center">
 
-## Explore the project
+**[▶ Watch with sound](https://klavinws-star.github.io/AdShh/#product-film)**
 
-[Architecture](docs/architecture/overview.md) · [Development milestones](docs/development/milestones.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+<sub>45 seconds · actual application footage · Russian captions</sub>
 
-<img src="docs/media/desktop-idle.png" width="280" alt="Actual RC 1 Windows interface">
+</div>
 
-Extract the entire ZIP and run Setup.cmd. The animated banner is a product simulation; the screenshot shows the actual RC 1 application.
+<br>
 
-## Status
+## 02 / One compact window
 
-An earlier RC 1 build was installed and tested on Windows 11 x64; the published refactored package passed local tests and package validation, but has not been reinstalled separately. The local test suite passed 208 Go test/subtest entries, 12 browser tests and 10 signed-update verification tests. Actual uninstall/reinstall preserved settings; Chrome Native Messaging was verified in an isolated profile. Audible ad latency, live track saving, reboot and crash recovery during ads remain unverified.
+<table>
+<tr>
+<td width="37%" align="center"><img src="docs/media/desktop-idle.png" width="290" alt="Actual AdShh RC 1 interface"></td>
+<td width="63%">
+<h3>Quiet by design</h3>
+<p><strong>Automatic muting</strong><br>Local audio-session control without skipping advertisements.</p>
+<p><strong>Media controls</strong><br>Playback, track information and album artwork.</p>
+<p><strong>Personalization</strong><br>Animated mascot, startup options and local statistics.</p>
+<p><strong>Browser integration</strong><br>Optional Chrome and Edge extension.</p>
+</td></tr></table>
 
-**Platform terms:** Spotify's User Guidelines prohibit creating or distributing tools designed to block advertisements. Local muting does not automatically resolve this issue. This pre-release is not a determination of compliance. This project is independent and is not endorsed by Spotify.
+<sub>The screenshot shows the actual RC 1 app; the animated banner is an illustrative demo.</sub>
 
-## Build locally
+<br>
 
-Use a supported Go toolchain on Windows. No additional Go modules are required.
+## 03 / Installation
+
+1. [Download the Windows x64 ZIP](https://github.com/klavinws-star/AdShh/releases/tag/v2.0.0-rc.1).
+2. Extract all files into one folder.
+3. Run `Setup.cmd` and follow the setup instructions.
+
+<sub>Unsigned experimental build. Do not disable Windows security. [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-SHA256SUMS.txt) · [Security](SECURITY.md)</sub>
+
+<br>
+
+## 04 / Architecture
+
+**Go · Win32 · Core Audio · COM · WinRT · PowerShell · JavaScript**
+
+The desktop app uses a dedicated audio worker and independent packages for audio-session ownership, artwork, recovery and persistence. Chromium integration uses optional Native Messaging. The installer supports rollback and signed-manifest validation.
+
+
+
+| Module | Responsibility |
+| :--- | :--- |
+| [cmd/adshh](cmd/adshh) | Native Windows UI, integration and platform adapters |
+| [internal/audio](internal/audio) | Session ownership and mute scheduling |
+| [internal/artwork](internal/artwork) | Bounded artwork decoding and resizing |
+| [internal/recovery](internal/recovery) | Ownership journal and explicit recovery |
+| [internal/storage](internal/storage) | Background persistence and atomic writes |
+| [browser-extension](browser-extension) | Chromium extension and optional reporting |
+| [installer](installer) | Installation, rollback and update validation |
+
+[Architecture details](docs/architecture/overview.md)
+
+<br>
+
+## 05 / Reliability and testing
+
+<table>
+<tr>
+<td align="center" width="33%"><h2>208</h2><strong>Go</strong><br><sub>tests and subtests</sub></td>
+<td align="center" width="33%"><h2>12</h2><strong>Chromium</strong><br><sub>browser tests</sub></td>
+<td align="center" width="33%"><h2>10</h2><strong>Update Trust</strong><br><sub>verification checks</sub></td>
+</tr>
+</table>
+
+All listed checks passed locally. An earlier RC 1 build was installed, uninstalled and reinstalled on Windows 11 x64, with settings preserved and isolated Chrome Native Messaging verified. The published refactored package passed local tests and package validation; it has not yet been reinstalled separately. Audible ad latency, live track saving, reboot and crash recovery during ads require further validation.
+
+[Acceptance report](RC1-ACCEPTANCE.md) · [CI template](docs/ci/build.yml) (not activated)
+
+<br>
+
+## 06 / From prototype to RC 1
+
+| Stage | Result |
+| :--- | :--- |
+| Prototype | Windows audio-session control |
+| Audio engine | Detection and verified mute ownership |
+| Atelier | Native UI, artwork and animated mascot |
+| Reliability | Startup, recovery journal and caching |
+| RC 1 | Installer, rollback, Chromium integration and regression tests |
+| Publication | Modular source layout, interactive showcase and product film |
+
+[Development milestones](docs/development/milestones.md) · [Changelog](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+
+<br>
+
+## 07 / Build from source
+
+Use Go 1.23 or newer on Windows and Node.js for browser tests.
 
 ```powershell
 go test -count=1 ./...
 go build -trimpath -ldflags '-s -w -H windowsgui' -o AdShh.exe ./cmd/adshh
 node --test browser-extension/rules.test.js browser-extension/background.test.js
-powershell -NoProfile -File scripts/test-update.ps1 -Binary (Join-Path $PWD 'AdShh.exe')
+powershell -NoProfile -File scripts/test-update.ps1 -Binary ./AdShh.exe
 ```
 
-The cmd/adshh package implements the native Windows interface and audio worker. Embedded artwork is in cmd/adshh/assets; native browser integration is in browser-extension; the PowerShell installation and signed-package verification scripts are in installer. The optional native cover helper is in cmd/adshh/nativecover.
+## 08 / Project status
 
-## Release and privacy
+AdShh is independent of Spotify. Automatic muting may conflict with Spotify's User Guidelines. The experimental pre-release is unsigned and does not establish compliance. No open-source license has been granted. No production update feed or automatic update schedule is configured.
 
-The local installer preserves settings, offers rollback and registers per-user startup and uninstall entries. Update validation supports signed manifests and version ordering, but no production key, online feed or automatic check schedule is provisioned. Executables are unsigned. Do not disable Windows security.
-
-Diagnostics are local. Browser status reports include only enabled state and tab/mute counts. Review any diagnostics before sharing.
-
-## License
-
-No public license has been selected. Public visibility is not a grant of an open-source license.
+[Distribution considerations](docs/distribution.md) · [Security and privacy](SECURITY.md) · [Roadmap](ROADMAP.md)
