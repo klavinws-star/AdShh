@@ -1,4 +1,6 @@
-![AdShh - More music. Less noise.](docs/media/banner.png)
+[![AdShh - More music. Less noise.](docs/media/adshh-animated.svg)](https://klavinws-star.github.io/AdShh/)
+
+[Открыть интерактивную презентацию](https://klavinws-star.github.io/AdShh/) · [HTML-версия для просмотра офлайн](docs/index.html)
 
 **More music. Less noise.**
 

@@ -1,4 +1,6 @@
-![AdShh - More music. Less noise.](docs/media/banner.png)
+[![AdShh - More music. Less noise.](docs/media/adshh-animated.svg)](https://klavinws-star.github.io/AdShh/)
+
+[Open interactive presentation](https://klavinws-star.github.io/AdShh/) · [Offline HTML](docs/index.html)
 
 **2.0.0-rc.1 · Windows desktop · Experimental pre-release**
 
