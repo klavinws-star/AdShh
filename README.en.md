@@ -1,12 +1,20 @@
 [![AdShh - More music. Less noise.](docs/media/adshh-animated.svg)](https://klavinws-star.github.io/AdShh/)
 
-[Open interactive presentation](https://klavinws-star.github.io/AdShh/) · [Offline HTML](docs/index.html)
+[**Download Windows x64**](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip) · [Interactive demo](https://klavinws-star.github.io/AdShh/) · [Русский](README.md)
 
 **2.0.0-rc.1 · Windows desktop · Experimental pre-release**
 
 AdShh is an experimental local audio utility with a native tray interface, media controls, album artwork, a customizable mascot and audio-session diagnostics. The current build also includes automatic ad muting for Spotify and an optional browser extension. It does not skip ads, request Spotify credentials or send listening history to a server.
 
 [Русская версия](README.md) · [Acceptance results](RC1-ACCEPTANCE.md) · [Security](SECURITY.md) · [Release checklist](RELEASE_CHECKLIST.md)
+
+## Explore the project
+
+[Architecture](docs/architecture/overview.md) · [Development milestones](docs/development/milestones.md) · [Roadmap](ROADMAP.md) · [Changelog](CHANGELOG.md)
+
+<img src="docs/media/desktop-idle.png" width="280" alt="Actual RC 1 Windows interface">
+
+Extract the entire ZIP and run Setup.cmd. The animated banner is a product simulation; the screenshot shows the actual RC 1 application.
 
 ## Status
 

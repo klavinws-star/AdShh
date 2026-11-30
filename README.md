@@ -1,24 +1,29 @@
+# AdShh
+
 [![AdShh - More music. Less noise.](docs/media/adshh-animated.svg)](https://klavinws-star.github.io/AdShh/)
 
-[Открыть интерактивную презентацию](https://klavinws-star.github.io/AdShh/) · [HTML-версия для просмотра офлайн](docs/index.html)
+**Больше музыки. Меньше шума.**
 
-**More music. Less noise.**
+Персональный аудиоассистент для Windows. Автоматически заглушает рекламные паузы и возвращает звук, когда музыка продолжается. Медиаконтроллер, обложки и живой маскот в одной компактной панели.
 
-Персональный аудиоассистент для Windows. Автоматически заглушает рекламные паузы и возвращает звук, когда музыка продолжается. Управление воспроизведением, любимые треки, обложки и живой маскот - в одной компактной панели.
+[**Скачать для Windows x64**](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip) · [Интерактивная демонстрация](https://klavinws-star.github.io/AdShh/) · [English](README.en.md)
 
-![AdShh RC1 - desktop idle](docs/media/desktop-idle.png)
+**2.0.0 RC 1** · ZIP 5,7 МБ · Windows 11 x64 (проверено) · Предварительный релиз
 
-[Анимация маскота](cmd/adshh/assets/atelier/approved-idle.gif)
+[Архитектура](docs/architecture/overview.md) · [История разработки](docs/development/milestones.md) · [Тестирование](RC1-ACCEPTANCE.md) · [Roadmap](ROADMAP.md)
 
-[English](README.en.md) · [Архитектура](docs/architecture/overview.md) · [Этапы](docs/development/milestones.md) · [Тестирование](RC1-ACCEPTANCE.md) · [Roadmap](ROADMAP.md)
+## Приложение
 
-> 2.0.0-rc.1 / Windows 11 x64 / Экспериментальный предварительный релиз.
+<table><tr><td width="38%"><img src="docs/media/desktop-idle.png" alt="Реальный интерфейс AdShh RC 1" width="100%"></td><td><strong>Тишина вместо рекламы</strong><p>Управление системным звуком без пропуска рекламы.</p><ul><li>Компактная нативная панель.</li><li>Работа в фоне.</li><li>Медиаконтроллер.</li><li>Локальная статистика.</li></ul><p>Слева реальный скриншот RC 1. Баннер выше — демонстрация.</p></td></tr></table>
 
-## Скачать
+## Установка
 
-[Windows x64 - предварительный релиз](https://github.com/klavinws-star/AdShh/releases/tag/v2.0.0-rc.1) · [Все релизы](https://github.com/klavinws-star/AdShh/releases)
+1. Скачайте [архив RC 1](https://github.com/klavinws-star/AdShh/releases/tag/v2.0.0-rc.1).
+2. Распакуйте все файлы в одну папку.
+3. Запустите Setup.cmd и следуйте инструкциям.
 
-Распакуйте архив и запустите Setup.cmd. Прочитайте сведения о безопасности перед установкой.
+Сборка не подписана издателем. Не отключайте защиту Windows. [Безопасность](SECURITY.md) · [SHA-256 архива](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-SHA256SUMS.txt)
+
 
 ## Возможности
 
@@ -60,7 +65,11 @@ flowchart LR
 
 ## Проверки
 
-208 Go-тестов и подтестов, 12 браузерных тестов, 10 проверок обновлений. Реальная установка, удаление, повторная установка и локальная связь Chrome подтверждены на Windows 11 x64. [Шаблон GitHub Actions](docs/ci/build.yml) подготовлен; удалённый CI пока не активирован из-за отсутствия разрешения workflow.
+208 Go-тестов и подтестов, 12 браузерных тестов, 10 проверок обновлений прошли локально. На ранней сборке RC 1 проверены установка, удаление, повторная установка и локальная связь Chrome. Опубликованная сборка прошла тесты и проверку пакета; отдельная повторная установка ещё не проведена. [Шаблон GitHub Actions](docs/ci/build.yml) подготовлен; удалённый CI пока не активирован из-за отсутствия разрешения workflow.
+
+## Развитие проекта
+
+От первого прототипа и нативной панели до модульного аудиодвижка, восстановления сессий, браузерного расширения и установщика. [Хронология версий](CHANGELOG.md) · [Ключевые этапы](docs/development/milestones.md)
 
 ## Сборка
 
