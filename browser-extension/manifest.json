@@ -1,0 +1,45 @@
+{
+    "manifest_version":  3,
+    "name":  "AdShh Browser Preview",
+    "version":  "0.4.0",
+    "minimum_chrome_version":  "120",
+    "description":  "Experimental local ad muting for Spotify Web Player. Does not skip ads.",
+    "permissions":  [
+                        "storage",
+                        "tabs",
+                        "alarms",
+                        "nativeMessaging"
+                    ],
+    "host_permissions":  [
+                             "https://open.spotify.com/*"
+                         ],
+    "background":  {
+                       "service_worker":  "background.js"
+                   },
+    "action":  {
+                   "default_popup":  "popup.html",
+                   "default_icon":  {
+                                        "16":  "icons/icon16.png",
+                                        "32":  "icons/icon32.png"
+                                    }
+               },
+    "content_scripts":  [
+                            {
+                                "matches":  [
+                                                "https://open.spotify.com/*"
+                                            ],
+                                "js":  [
+                                           "rules.js",
+                                           "content.js"
+                                       ],
+                                "run_at":  "document_idle"
+                            }
+                        ],
+    "icons":  {
+                  "16":  "icons/icon16.png",
+                  "32":  "icons/icon32.png",
+                  "48":  "icons/icon48.png",
+                  "256":  "icons/icon256.png"
+              },
+    "key":  "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAv4txrqvesEO7jPHRX8qjIXJZJng+d2PKjsYPh52bZuO2gHaz/2/YAuUhRcbPHtHYZUpttKO0vzYb1i7r5MpFJCpRWxxn8cCRpH2GDIujTECGPIR3u0F6S+mZOWlMlvmIMtkjXDxpG5lSSuU+HBwJ3r3XeFUG1zXCPExe3X+5bwtCSgRJRPjezCn4o/oH84qLm+UFMN3HllYy1Mu+gE7YqROp3bWH96OIPtCMippl6MPEm1OuhGOlH2HzWD6QNGka5Bh1AkOUb48z2eCXgUrwL7P+eOUUKl4XwtUAqp74XK9r74UpBytcNLwF8UMJOrbRsfI9eI9WO/YL888oPlLD+QIDAQAB"
+}

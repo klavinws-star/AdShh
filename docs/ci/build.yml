@@ -1,0 +1,57 @@
+name: Windows build and tests
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: amd64
+            label: x64
+          - arch: arm64
+            label: arm64
+          - arch: '386'
+            label: x86
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+      - name: Native Windows tests (x64 runner)
+        run: go test -v ./...
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Browser tests
+        run: node --test browser-extension/rules.test.js browser-extension/background.test.js
+      - name: Compile and package
+        shell: pwsh
+        env:
+          GOOS: windows
+          GOARCH: ${{ matrix.arch }}
+          CGO_ENABLED: '0'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force dist | Out-Null
+          go build -trimpath -ldflags '-s -w -H windowsgui' -o dist/AdShh.exe ./cmd/adshh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          go test -c -o test-target.exe ./cmd/adshh
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item README.md, README.en.md, README.ru.md, CHANGELOG.md, SECURITY.md, RC1-ACCEPTANCE.md dist/
+          Copy-Item installer/* dist/ -Recurse
+          New-Item -ItemType Directory -Force dist/browser-extension | Out-Null
+          Copy-Item browser-extension/background.js, browser-extension/content.js, browser-extension/rules.js, browser-extension/manifest.json, browser-extension/popup.html, browser-extension/popup.js, browser-extension/README.md, browser-extension/icons dist/browser-extension/ -Recurse
+          $hash = (Get-FileHash dist/AdShh.exe -Algorithm SHA256).Hash.ToLower()
+          "$hash  AdShh.exe" | Set-Content -Encoding ascii dist/SHA256SUMS.txt
+          go version | Set-Content -Encoding ascii dist/BUILD-INFO.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AdShh-windows-${{ matrix.label }}
+          path: dist/
