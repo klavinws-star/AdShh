@@ -12,6 +12,6 @@ These milestones are reconstructed from the actual version history, not fabricat
 | Distribution | Beta 43-44 | Signed update validation, graphical setup |
 | Browser integration | Beta 39, 45 | Chromium extension and native status reports |
 | Release candidate | RC 1 | Install/uninstall, isolated Chrome, regression tests |
-| Repository organization | post-RC 1 | Standard cmd layout; audio, artwork and storage module extraction |
+| Repository organization | post-RC 1 | Standard cmd layout; audio, artwork, storage and recovery module extraction |
 
 See CHANGELOG.md for version-specific changes and RC1-ACCEPTANCE.md for verified and pending checks.

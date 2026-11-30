@@ -18,7 +18,7 @@ Extract the entire ZIP and run Setup.cmd. The animated banner is a product simul
 
 ## Status
 
-The candidate was built and installed on Windows 11 x64. The local test suite passed 208 Go test/subtest entries, 12 browser tests and 10 signed-update verification tests. Actual uninstall/reinstall preserved settings; Chrome Native Messaging was verified in an isolated profile. Audible ad latency, live track saving, reboot and crash recovery during ads remain unverified.
+An earlier RC 1 build was installed and tested on Windows 11 x64; the published refactored package passed local tests and package validation, but has not been reinstalled separately. The local test suite passed 208 Go test/subtest entries, 12 browser tests and 10 signed-update verification tests. Actual uninstall/reinstall preserved settings; Chrome Native Messaging was verified in an isolated profile. Audible ad latency, live track saving, reboot and crash recovery during ads remain unverified.
 
 **Platform terms:** Spotify's User Guidelines prohibit creating or distributing tools designed to block advertisements. Local muting does not automatically resolve this issue. This pre-release is not a determination of compliance. This project is independent and is not endorsed by Spotify.
 
