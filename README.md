@@ -9,7 +9,7 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 <br>
 
-**[Скачать AdShh](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip)** &nbsp; · &nbsp; **[Интерактивная демонстрация](https://klavinws-star.github.io/AdShh/)**
+<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip"><img src="docs/media/action-download.svg" width="230" alt="Скачать RC 1"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.svg" width="230" alt="Демонстрация"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.svg" width="230" alt="Архитектура"></a>
 
 <sub>2.0 RC 1 &nbsp; / &nbsp; Windows 11 x64 (проверено) &nbsp; / &nbsp; 5,7 МБ &nbsp; / &nbsp; Preview</sub>
 
@@ -36,24 +36,19 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 ## 02 / Одно окно. Больше возможностей.
 
-<table>
-<tr>
-<td width="37%" align="center"><img src="docs/media/desktop-idle.png" width="290" alt="Интерфейс AdShh RC 1"></td>
-<td width="63%">
-<h3>Тишина без лишних действий</h3>
-<p>AdShh работает в фоне и управляет системным звуком, не пропуская рекламу.</p>
-<p><strong>Автозаглушение</strong><br>Звук возвращается автоматически после рекламной паузы.</p>
-<p><strong>Медиаконтроль</strong><br>Треки, обложки и воспроизведение в компактной панели.</p>
-<p><strong>Персонализация</strong><br>Настройки, автозапуск, статистика и живой маскот.</p><p><strong>В браузере</strong><br>Опциональное расширение Chrome и Edge.</p>
-</td>
-</tr>
-</table>
+![Принцип заглушения и восстановления звука](docs/media/audio-flow.svg)
+
+![Интерфейс RC 1 и его возможности](docs/media/interface-guide.svg)
+
+**Автозаглушение:** звук возвращается после рекламной паузы. **Медиаконтроль:** треки, обложки, воспроизведение. **Персонализация:** настройки, автозапуск и статистика. **Браузер:** опциональное расширение Chrome и Edge.
 
 <sub>На скриншоте — приложение RC 1. Верхняя карточка демонстрирует принцип работы.</sub>
 
 <br>
 
 ## 03 / Установка
+
+![Три шага установки](docs/media/install-guide.svg)
 
 **[Скачать ZIP для Windows x64](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip)**
 
@@ -72,16 +67,9 @@ AdShh — компактный аудиоассистент для Windows.<br>
 Нативная архитектура, отдельные модули аудиосессий, декодирования обложек, хранения данных и восстановления звука. Опциональное расширение Chromium, установщик с откатом, проверка подписанных пакетов.
 
 
-~~~mermaid
-flowchart LR
-    A[Windows media signals] --> B[Classification]
-    B --> C[Audio session worker]
-    C --> D[Verified mute / restore]
-    D --> E[Statistics and recovery]
-    E --> F[Native UI]
-    G[Browser extension] --> H[Native Messaging]
-    H --> F
-~~~
+![Нативный аудиодвижок и браузерная интеграция](docs/media/architecture-flow.svg)
+
+[Подробное описание архитектуры](docs/architecture/overview.md)
 
 | Компонент | Назначение |
 | --- | --- |
@@ -99,13 +87,7 @@ flowchart LR
 
 ## 05 / Надёжность и тестирование
 
-<table>
-<tr>
-<td align="center" width="33%"><h2>208</h2><strong>Go</strong><br><sub>тесты и подтесты</sub></td>
-<td align="center" width="33%"><h2>12</h2><strong>Chromium</strong><br><sub>браузерные тесты</sub></td>
-<td align="center" width="33%"><h2>10</h2><strong>Update Trust</strong><br><sub>проверки обновлений</sub></td>
-</tr>
-</table>
+![208 Go тестов и подтестов, 12 тестов Chromium, 10 проверок Update Trust](docs/media/test-results.svg)
 
 Все перечисленные проверки пройдены локально. На ранней сборке RC 1 проверены установка, удаление, сохранение настроек и связь с Chrome. Опубликованная сборка прошла тесты и проверку пакета; отдельная повторная установка и измерение задержки на реальной рекламе ещё впереди.
 
@@ -114,6 +96,8 @@ flowchart LR
 <br>
 
 ## 06 / От идеи до RC 1
+
+![Этапы разработки по истории версий](docs/media/development-flow.svg)
 
 | Этап | Результат |
 | :--- | :--- |
