@@ -4,12 +4,14 @@
 
 ## Музыка продолжается. Рекламный шум затихает.
 
-AdShh — компактный аудиоассистент для Windows.<br>
+AdShh — компактный аудиоассистент для Windows и браузеров Chrome / Edge.<br>
 Автоматическое заглушение рекламных пауз и удобное управление музыкой.
 
 <br>
 
-<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip"><img src="docs/media/action-download.svg" width="230" alt="Скачать RC 1"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.svg" width="230" alt="Демонстрация"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.svg" width="230" alt="Архитектура"></a>
+<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip"><img src="docs/media/action-download.svg" width="230" alt="Скачать RC 1"></a> &nbsp; <a href="https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip"><img src="docs/media/action-browser.svg" width="230" alt="Скачать расширение AdShh Browser"></a>
+
+<a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.svg" width="230" alt="Демонстрация"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.svg" width="230" alt="Архитектура"></a>
 
 <sub>2.0 RC 1 &nbsp; / &nbsp; Windows 11 x64 (проверено) &nbsp; / &nbsp; 5,7 МБ &nbsp; / &nbsp; Preview</sub>
 
@@ -18,6 +20,25 @@ AdShh — компактный аудиоассистент для Windows.<br>
 </div>
 
 <br>
+
+## AdShh Browser / 0.5 Preview
+
+**Тот же AdShh — прямо в Chrome и Edge.** Расширение работает самостоятельно, без обязательной установки Windows-приложения. Локальное заглушение рекламных пауз Spotify Web, анимированный маскот и управление музыкой при наличии поддерживаемых элементов плеера.
+
+<table>
+<tr><th>Обычный</th><th>Компактный</th><th>Мини</th></tr>
+<tr valign="top"><td align="center"><img src="docs/media/browser/full.png" width="220" alt="Обычный режим"></td><td align="center"><img src="docs/media/browser/compact.png" width="220" alt="Компактный режим"></td><td align="center"><img src="docs/media/browser/mini.png" width="165" alt="Мини-плеер"></td></tr>
+<tr><td align="center">374 × 628 px</td><td align="center">374 × 516 px</td><td align="center">280 × 249 px</td></tr>
+</table>
+
+[**Скачать расширение ZIP**](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip) · [Инструкция](browser-extension/README.md) · [Страница релиза](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
+
+Распакуйте ZIP, откройте `chrome://extensions` или `edge://extensions`, включите режим разработчика и загрузите распакованную папку.
+
+<sub>Preview · демонстрационные данные трека на скриншотах · не опубликовано в Chrome Web Store.</sub>
+
+<br>
+
 
 ## 01 / В действии
 
@@ -40,7 +61,7 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 ![Интерфейс RC 1 и его возможности](docs/media/interface-guide.svg)
 
-**Автозаглушение:** звук возвращается после рекламной паузы. **Медиаконтроль:** треки, обложки, воспроизведение. **Персонализация:** настройки, автозапуск и статистика. **Браузер:** опциональное расширение Chrome и Edge.
+**Автозаглушение:** звук возвращается после рекламной паузы. **Медиаконтроль:** треки, обложки, воспроизведение. **Персонализация:** настройки, автозапуск и статистика. **Браузер:** самостоятельное расширение Chrome и Edge с тремя режимами интерфейса.
 
 <sub>На скриншоте — приложение RC 1. Верхняя карточка демонстрирует принцип работы.</sub>
 

@@ -7,7 +7,7 @@
 AdShh is a native Windows audio companion that mutes Spotify ad breaks<br>
 and restores audio when music resumes.
 
-**[Download AdShh](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip)** &nbsp; · &nbsp; **[Interactive demo](https://klavinws-star.github.io/AdShh/)**
+**[Download AdShh](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip)** &nbsp; · &nbsp; **[Download browser extension](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip)** &nbsp; · &nbsp; **[Interactive demo](https://klavinws-star.github.io/AdShh/)**
 
 <sub>2.0 RC 1 &nbsp; / &nbsp; Windows 11 x64 (tested) &nbsp; / &nbsp; 5.7 MB &nbsp; / &nbsp; Preview</sub>
 
@@ -16,6 +16,25 @@ and restores audio when music resumes.
 </div>
 
 <br>
+
+## AdShh Browser / 0.5 Preview
+
+**The same AdShh — directly in Chrome and Edge.** The extension can run independently of the Windows app. Local Spotify Web ad-break muting, animated mascot and supported media controls.
+
+<table>
+<tr><th>Full</th><th>Compact</th><th>Mini</th></tr>
+<tr valign="top"><td align="center"><img src="docs/media/browser/full.png" width="220" alt="Full layout"></td><td align="center"><img src="docs/media/browser/compact.png" width="220" alt="Compact layout"></td><td align="center"><img src="docs/media/browser/mini.png" width="165" alt="Mini player"></td></tr>
+<tr><td align="center">374 × 628 px</td><td align="center">374 × 516 px</td><td align="center">280 × 249 px</td></tr>
+</table>
+
+[**Download extension ZIP**](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip) · [Installation](browser-extension/README.md) · [Release](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
+
+Extract the ZIP, open `chrome://extensions` or `edge://extensions`, enable Developer mode and load the unpacked folder.
+
+<sub>Preview · demonstration track data in screenshots · not a Chrome Web Store release.</sub>
+
+<br>
+
 
 ## 01 / In action
 
@@ -41,7 +60,7 @@ and restores audio when music resumes.
 <p><strong>Automatic muting</strong><br>Local audio-session control without skipping advertisements.</p>
 <p><strong>Media controls</strong><br>Playback, track information and album artwork.</p>
 <p><strong>Personalization</strong><br>Animated mascot, startup options and local statistics.</p>
-<p><strong>Browser integration</strong><br>Optional Chrome and Edge extension.</p>
+<p><strong>Browser integration</strong><br>Standalone Chrome and Edge extension with three window layouts.</p>
 </td></tr></table>
 
 <sub>The screenshot shows the actual RC 1 app; the animated banner is an illustrative demo.</sub>
