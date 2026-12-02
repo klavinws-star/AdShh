@@ -47,7 +47,10 @@ jobs:
           Copy-Item README.md, README.en.md, README.ru.md, CHANGELOG.md, SECURITY.md, RC1-ACCEPTANCE.md dist/
           Copy-Item installer/* dist/ -Recurse
           New-Item -ItemType Directory -Force dist/browser-extension | Out-Null
-          Copy-Item browser-extension/background.js, browser-extension/content.js, browser-extension/rules.js, browser-extension/manifest.json, browser-extension/popup.html, browser-extension/popup.js, browser-extension/README.md, browser-extension/icons dist/browser-extension/ -Recurse
+          Get-ChildItem browser-extension -Force | Where-Object { $_.Name -notlike '*.test.js' } | Copy-Item -Destination dist/browser-extension/ -Recurse
+          foreach ($file in @('manifest.json','popup.html','popup.css','atelier.css','player-clock.js','player-content.js','player-popup.js','settings.js','idle.gif','hero.png')) {
+            if (!(Test-Path "dist/browser-extension/$file" -PathType Leaf)) { throw "Missing extension asset: $file" }
+          }
           $hash = (Get-FileHash dist/AdShh.exe -Algorithm SHA256).Hash.ToLower()
           "$hash  AdShh.exe" | Set-Content -Encoding ascii dist/SHA256SUMS.txt
           go version | Set-Content -Encoding ascii dist/BUILD-INFO.txt
