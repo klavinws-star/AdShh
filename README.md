@@ -21,25 +21,6 @@ AdShh — компактный аудиоассистент для Windows и б
 
 <br>
 
-## AdShh Browser / 0.5 Preview
-
-**Тот же AdShh — прямо в Chrome и Edge.** Расширение работает самостоятельно, без обязательной установки Windows-приложения. Локальное заглушение рекламных пауз Spotify Web, анимированный маскот и управление музыкой при наличии поддерживаемых элементов плеера.
-
-<table>
-<tr><th>Обычный</th><th>Компактный</th><th>Мини</th></tr>
-<tr valign="top"><td align="center"><img src="docs/media/browser/full.png" width="220" alt="Обычный режим"></td><td align="center"><img src="docs/media/browser/compact.png" width="220" alt="Компактный режим"></td><td align="center"><img src="docs/media/browser/mini.png" width="165" alt="Мини-плеер"></td></tr>
-<tr><td align="center">374 × 628 px</td><td align="center">374 × 516 px</td><td align="center">280 × 249 px</td></tr>
-</table>
-
-[**Скачать расширение ZIP**](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip) · [Инструкция](browser-extension/README.md) · [Страница релиза](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
-
-Распакуйте ZIP, откройте `chrome://extensions` или `edge://extensions`, включите режим разработчика и загрузите распакованную папку.
-
-<sub>Preview · демонстрационные данные трека на скриншотах · не опубликовано в Chrome Web Store.</sub>
-
-<br>
-
-
 ## 01 / В действии
 
 [![Видеопрезентация AdShh](docs/media/product-film-poster.jpg)](https://klavinws-star.github.io/AdShh/#product-film)
@@ -64,6 +45,24 @@ AdShh — компактный аудиоассистент для Windows и б
 **Автозаглушение:** звук возвращается после рекламной паузы. **Медиаконтроль:** треки, обложки, воспроизведение. **Персонализация:** настройки, автозапуск и статистика. **Браузер:** самостоятельное расширение Chrome и Edge с тремя режимами интерфейса.
 
 <sub>На скриншоте — приложение RC 1. Верхняя карточка демонстрирует принцип работы.</sub>
+
+<br>
+
+## AdShh Browser / 0.5 Preview
+
+**Тот же AdShh — прямо в Chrome и Edge.** Расширение работает самостоятельно, без обязательной установки Windows-приложения. Локальное заглушение рекламных пауз Spotify Web, анимированный маскот и управление музыкой при наличии поддерживаемых элементов плеера.
+
+<table>
+<tr><th>Обычный</th><th>Компактный</th><th>Мини</th></tr>
+<tr valign="top"><td align="center"><img src="docs/media/browser/full.png" width="220" alt="Обычный режим"></td><td align="center"><img src="docs/media/browser/compact.png" width="220" alt="Компактный режим"></td><td align="center"><img src="docs/media/browser/mini.png" width="165" alt="Мини-плеер"></td></tr>
+<tr><td align="center">374 × 628 px</td><td align="center">374 × 516 px</td><td align="center">280 × 249 px</td></tr>
+</table>
+
+[**Скачать расширение ZIP**](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip) · [Инструкция](browser-extension/README.md) · [Страница релиза](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
+
+Распакуйте ZIP, откройте `chrome://extensions` или `edge://extensions`, включите режим разработчика и загрузите распакованную папку.
+
+<sub>Preview · демонстрационные данные трека на скриншотах · не опубликовано в Chrome Web Store.</sub>
 
 <br>
 

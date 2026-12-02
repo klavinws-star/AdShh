@@ -17,25 +17,6 @@ and restores audio when music resumes.
 
 <br>
 
-## AdShh Browser / 0.5 Preview
-
-**The same AdShh — directly in Chrome and Edge.** The extension can run independently of the Windows app. Local Spotify Web ad-break muting, animated mascot and supported media controls.
-
-<table>
-<tr><th>Full</th><th>Compact</th><th>Mini</th></tr>
-<tr valign="top"><td align="center"><img src="docs/media/browser/full.png" width="220" alt="Full layout"></td><td align="center"><img src="docs/media/browser/compact.png" width="220" alt="Compact layout"></td><td align="center"><img src="docs/media/browser/mini.png" width="165" alt="Mini player"></td></tr>
-<tr><td align="center">374 × 628 px</td><td align="center">374 × 516 px</td><td align="center">280 × 249 px</td></tr>
-</table>
-
-[**Download extension ZIP**](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip) · [Installation](browser-extension/README.md) · [Release](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
-
-Extract the ZIP, open `chrome://extensions` or `edge://extensions`, enable Developer mode and load the unpacked folder.
-
-<sub>Preview · demonstration track data in screenshots · not a Chrome Web Store release.</sub>
-
-<br>
-
-
 ## 01 / In action
 
 [![Watch the AdShh product film](docs/media/product-film-poster.jpg)](https://klavinws-star.github.io/AdShh/#product-film)
@@ -64,6 +45,24 @@ Extract the ZIP, open `chrome://extensions` or `edge://extensions`, enable Devel
 </td></tr></table>
 
 <sub>The screenshot shows the actual RC 1 app; the animated banner is an illustrative demo.</sub>
+
+<br>
+
+## AdShh Browser / 0.5 Preview
+
+**The same AdShh — directly in Chrome and Edge.** The extension can run independently of the Windows app. Local Spotify Web ad-break muting, animated mascot and supported media controls.
+
+<table>
+<tr><th>Full</th><th>Compact</th><th>Mini</th></tr>
+<tr valign="top"><td align="center"><img src="docs/media/browser/full.png" width="220" alt="Full layout"></td><td align="center"><img src="docs/media/browser/compact.png" width="220" alt="Compact layout"></td><td align="center"><img src="docs/media/browser/mini.png" width="165" alt="Mini player"></td></tr>
+<tr><td align="center">374 × 628 px</td><td align="center">374 × 516 px</td><td align="center">280 × 249 px</td></tr>
+</table>
+
+[**Download extension ZIP**](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip) · [Installation](browser-extension/README.md) · [Release](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
+
+Extract the ZIP, open `chrome://extensions` or `edge://extensions`, enable Developer mode and load the unpacked folder.
+
+<sub>Preview · demonstration track data in screenshots · not a Chrome Web Store release.</sub>
 
 <br>
 
