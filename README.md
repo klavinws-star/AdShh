@@ -4,18 +4,16 @@
 
 ## Музыка продолжается. Рекламный шум затихает.
 
-AdShh — компактный аудиоассистент для Windows и браузеров Chrome / Edge.<br>
+AdShh — компактный аудиоассистент для Windows.<br>
 Автоматическое заглушение рекламных пауз и удобное управление музыкой.
 
 <br>
 
-<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip"><img src="docs/media/action-download.svg" width="230" alt="Скачать RC 1"></a> &nbsp; <a href="https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip"><img src="docs/media/action-browser.svg" width="230" alt="Скачать расширение AdShh Browser"></a>
-
-<a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.svg" width="230" alt="Демонстрация"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.svg" width="230" alt="Архитектура"></a>
+<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip"><img src="docs/media/action-download.svg" width="230" alt="Скачать RC 1"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.svg" width="230" alt="Демонстрация"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.svg" width="230" alt="Архитектура"></a>
 
 <sub>2.0 RC 1 &nbsp; / &nbsp; Windows 11 x64 (проверено) &nbsp; / &nbsp; 5,7 МБ &nbsp; / &nbsp; Preview</sub>
 
-[English](README.en.md) &nbsp; · &nbsp; [История разработки](docs/development/milestones.md) &nbsp; · &nbsp; [Архитектура](docs/architecture/overview.md)
+[Расширение Chrome / Edge](#adshh-browser--05-preview) &nbsp; · &nbsp; [English](README.en.md) &nbsp; · &nbsp; [История разработки](docs/development/milestones.md) &nbsp; · &nbsp; [Архитектура](docs/architecture/overview.md)
 
 </div>
 
@@ -52,13 +50,9 @@ AdShh — компактный аудиоассистент для Windows и б
 
 **Тот же AdShh — прямо в Chrome и Edge.** Расширение работает самостоятельно, без обязательной установки Windows-приложения. Локальное заглушение рекламных пауз Spotify Web, анимированный маскот и управление музыкой при наличии поддерживаемых элементов плеера.
 
-<table>
-<tr><th>Обычный</th><th>Компактный</th><th>Мини</th></tr>
-<tr valign="top"><td align="center"><img src="docs/media/browser/full.png" width="220" alt="Обычный режим"></td><td align="center"><img src="docs/media/browser/compact.png" width="220" alt="Компактный режим"></td><td align="center"><img src="docs/media/browser/mini.png" width="165" alt="Мини-плеер"></td></tr>
-<tr><td align="center">374 × 628 px</td><td align="center">374 × 516 px</td><td align="center">280 × 249 px</td></tr>
-</table>
+[![Три режима интерфейса AdShh Browser](docs/media/browser-showcase.svg)](browser-extension/README.md)
 
-[**Скачать расширение ZIP**](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip) · [Инструкция](browser-extension/README.md) · [Страница релиза](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
+<a href="https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip"><img src="docs/media/action-browser.svg" width="205" alt="Скачать расширение ZIP"></a> · [Инструкция](browser-extension/README.md) · [Страница релиза](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
 
 Распакуйте ZIP, откройте `chrome://extensions` или `edge://extensions`, включите режим разработчика и загрузите распакованную папку.
 

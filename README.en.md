@@ -7,11 +7,11 @@
 AdShh is a native Windows audio companion that mutes Spotify ad breaks<br>
 and restores audio when music resumes.
 
-**[Download AdShh](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip)** &nbsp; · &nbsp; **[Download browser extension](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip)** &nbsp; · &nbsp; **[Interactive demo](https://klavinws-star.github.io/AdShh/)**
+**[Download AdShh](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip)** &nbsp; · &nbsp; **[Interactive demo](https://klavinws-star.github.io/AdShh/)**
 
 <sub>2.0 RC 1 &nbsp; / &nbsp; Windows 11 x64 (tested) &nbsp; / &nbsp; 5.7 MB &nbsp; / &nbsp; Preview</sub>
 
-[Русский](README.md) &nbsp; · &nbsp; [Architecture](docs/architecture/overview.md) &nbsp; · &nbsp; [Development milestones](docs/development/milestones.md)
+[Chrome / Edge extension](#adshh-browser--05-preview) &nbsp; · &nbsp; [Русский](README.md) &nbsp; · &nbsp; [Architecture](docs/architecture/overview.md) &nbsp; · &nbsp; [Development milestones](docs/development/milestones.md)
 
 </div>
 
@@ -52,11 +52,7 @@ and restores audio when music resumes.
 
 **The same AdShh — directly in Chrome and Edge.** The extension can run independently of the Windows app. Local Spotify Web ad-break muting, animated mascot and supported media controls.
 
-<table>
-<tr><th>Full</th><th>Compact</th><th>Mini</th></tr>
-<tr valign="top"><td align="center"><img src="docs/media/browser/full.png" width="220" alt="Full layout"></td><td align="center"><img src="docs/media/browser/compact.png" width="220" alt="Compact layout"></td><td align="center"><img src="docs/media/browser/mini.png" width="165" alt="Mini player"></td></tr>
-<tr><td align="center">374 × 628 px</td><td align="center">374 × 516 px</td><td align="center">280 × 249 px</td></tr>
-</table>
+[![Three AdShh Browser layouts](docs/media/browser-showcase.svg)](browser-extension/README.md)
 
 [**Download extension ZIP**](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip) · [Installation](browser-extension/README.md) · [Release](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
 
