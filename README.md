@@ -13,7 +13,7 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 <sub>2.0 RC 1 &nbsp; / &nbsp; Windows 11 x64 (проверено) &nbsp; / &nbsp; 5,7 МБ &nbsp; / &nbsp; Preview</sub>
 
-[Расширение Chrome / Edge](#adshh-browser--05-preview) &nbsp; · &nbsp; [English](README.en.md) &nbsp; · &nbsp; [История разработки](docs/development/milestones.md) &nbsp; · &nbsp; [Архитектура](docs/architecture/overview.md)
+[Расширение Chrome / Edge](#03--adshh-browser) &nbsp; · &nbsp; [English](README.en.md) &nbsp; · &nbsp; [История разработки](docs/development/milestones.md) &nbsp; · &nbsp; [Архитектура](docs/architecture/overview.md)
 
 </div>
 
@@ -36,17 +36,17 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 ## 02 / Одно окно. Больше возможностей.
 
-![Принцип заглушения и восстановления звука](docs/media/audio-flow.svg)
-
 ![Интерфейс RC 1 и его возможности](docs/media/interface-guide.svg)
+
+![Принцип заглушения и восстановления звука](docs/media/audio-flow.svg)
 
 **Автозаглушение:** звук возвращается после рекламной паузы. **Медиаконтроль:** треки, обложки, воспроизведение. **Персонализация:** настройки, автозапуск и статистика. **Браузер:** самостоятельное расширение Chrome и Edge с тремя режимами интерфейса.
 
-<sub>На скриншоте — приложение RC 1. Верхняя карточка демонстрирует принцип работы.</sub>
+<sub>На скриншоте — приложение RC 1. Схема ниже демонстрирует принцип работы.</sub>
 
 <br>
 
-## AdShh Browser / 0.5 Preview
+## 03 / AdShh Browser
 
 **Тот же AdShh — прямо в Chrome и Edge.** Расширение работает самостоятельно, без обязательной установки Windows-приложения. Локальное заглушение рекламных пауз Spotify Web, анимированный маскот и управление музыкой при наличии поддерживаемых элементов плеера.
 
@@ -60,7 +60,7 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 <br>
 
-## 03 / Установка
+## 04 / Установка
 
 ![Три шага установки](docs/media/install-guide.svg)
 
@@ -74,7 +74,7 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 <br>
 
-## 04 / Архитектура
+## 05 / Архитектура
 
 **Go · Win32 · Core Audio · COM · WinRT · PowerShell · JavaScript**
 
@@ -99,7 +99,7 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 
 
-## 05 / Надёжность и тестирование
+## 06 / Надёжность и тестирование
 
 ![208 Go тестов и подтестов, 12 тестов Chromium, 10 проверок Update Trust](docs/media/test-results.svg)
 
@@ -109,7 +109,7 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 <br>
 
-## 06 / От идеи до RC 1
+## 07 / От идеи до RC 1
 
 ![Этапы разработки по истории версий](docs/media/development-flow.svg)
 
@@ -127,7 +127,7 @@ AdShh — компактный аудиоассистент для Windows.<br>
 <br>
 
 
-## 07 / Сборка из исходников
+## 08 / Сборка из исходников
 
 Go 1.23 или новее, Windows и Node.js для браузерных тестов.
 
@@ -138,6 +138,6 @@ node --test browser-extension/rules.test.js browser-extension/background.test.js
 powershell -NoProfile -File scripts/test-update.ps1 -Binary ./AdShh.exe
 ~~~
 
-## 08 / Статус проекта
+## 09 / Статус проекта
 
 Независимый проект, не аффилированный со Spotify. Приложение работает на уровне системного звука. Сборка не подписана издателем. Автоматическое заглушение может противоречить правилам Spotify; предварительный релиз не означает соответствия этим правилам. Лицензия пока не утверждена. Подробнее: [условия](docs/distribution.md), [безопасность](SECURITY.md), [открытые задачи](ROADMAP.md).

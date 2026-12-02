@@ -11,7 +11,7 @@ and restores audio when music resumes.
 
 <sub>2.0 RC 1 &nbsp; / &nbsp; Windows 11 x64 (tested) &nbsp; / &nbsp; 5.7 MB &nbsp; / &nbsp; Preview</sub>
 
-[Chrome / Edge extension](#adshh-browser--05-preview) &nbsp; · &nbsp; [Русский](README.md) &nbsp; · &nbsp; [Architecture](docs/architecture/overview.md) &nbsp; · &nbsp; [Development milestones](docs/development/milestones.md)
+[Chrome / Edge extension](#03--adshh-browser) &nbsp; · &nbsp; [Русский](README.md) &nbsp; · &nbsp; [Architecture](docs/architecture/overview.md) &nbsp; · &nbsp; [Development milestones](docs/development/milestones.md)
 
 </div>
 
@@ -48,7 +48,7 @@ and restores audio when music resumes.
 
 <br>
 
-## AdShh Browser / 0.5 Preview
+## 03 / AdShh Browser
 
 **The same AdShh — directly in Chrome and Edge.** The extension can run independently of the Windows app. Local Spotify Web ad-break muting, animated mascot and supported media controls.
 
@@ -62,7 +62,7 @@ Extract the ZIP, open `chrome://extensions` or `edge://extensions`, enable Devel
 
 <br>
 
-## 03 / Installation
+## 04 / Installation
 
 1. [Download the Windows x64 ZIP](https://github.com/klavinws-star/AdShh/releases/tag/v2.0.0-rc.1).
 2. Extract all files into one folder.
@@ -72,7 +72,7 @@ Extract the ZIP, open `chrome://extensions` or `edge://extensions`, enable Devel
 
 <br>
 
-## 04 / Architecture
+## 05 / Architecture
 
 **Go · Win32 · Core Audio · COM · WinRT · PowerShell · JavaScript**
 
@@ -94,7 +94,7 @@ The desktop app uses a dedicated audio worker and independent packages for audio
 
 <br>
 
-## 05 / Reliability and testing
+## 06 / Reliability and testing
 
 <table>
 <tr>
@@ -110,7 +110,7 @@ All listed checks passed locally. An earlier RC 1 build was installed, uninstall
 
 <br>
 
-## 06 / From prototype to RC 1
+## 07 / From prototype to RC 1
 
 | Stage | Result |
 | :--- | :--- |
@@ -125,7 +125,7 @@ All listed checks passed locally. An earlier RC 1 build was installed, uninstall
 
 <br>
 
-## 07 / Build from source
+## 08 / Build from source
 
 Use Go 1.23 or newer on Windows and Node.js for browser tests.
 
@@ -136,7 +136,7 @@ node --test browser-extension/rules.test.js browser-extension/background.test.js
 powershell -NoProfile -File scripts/test-update.ps1 -Binary ./AdShh.exe
 ```
 
-## 08 / Project status
+## 09 / Project status
 
 AdShh is independent of Spotify. Automatic muting may conflict with Spotify's User Guidelines. The experimental pre-release is unsigned and does not establish compliance. No open-source license has been granted. No production update feed or automatic update schedule is configured.
 
