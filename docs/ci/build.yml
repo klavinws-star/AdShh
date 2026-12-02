@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: '24'
       - name: Browser tests
-        run: node --test browser-extension/rules.test.js browser-extension/background.test.js
+        run: node --test browser-extension/rules.test.js browser-extension/background.test.js browser-extension/player-content.test.js browser-extension/player-clock.test.js browser-extension/manifest.test.js
       - name: Compile and package
         shell: pwsh
         env:
