@@ -54,11 +54,59 @@ function MeasureIdle([string]$edition){
  Stop-InstalledAdShh $target
  Check "$edition graceful exit" ($proc.WaitForExit(1000))
 }
+
+function TestUpdatePreference([string]$Edition){
+ if(-not ('AdShhQANative' -as [type])){
+ Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class AdShhQANative {
+ [DllImport("user32.dll",CharSet=CharSet.Unicode)] public static extern IntPtr FindWindow(string c,string n);
+ [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h,out uint p);
+ [DllImport("user32.dll")] public static extern bool PostMessage(IntPtr h,uint m,IntPtr w,IntPtr l);
+}
+'@
+ }
+ $settings=Join-Path $config 'settings.json'
+ function WaitPreference([bool]$Expected){
+  $deadline=[DateTime]::UtcNow.AddSeconds(12)
+  do{
+   if(Test-Path $settings){try{$value=Get-Content $settings -Raw|ConvertFrom-Json;if([bool]$value.auto_update_check -eq $Expected){return $true}}catch{}}
+   Start-Sleep -Milliseconds 250
+  }while([DateTime]::UtcNow -lt $deadline)
+  return $false
+ }
+ function TogglePreference($proc){
+  $deadline=[DateTime]::UtcNow.AddSeconds(12)
+  do{
+   $h=[AdShhQANative]::FindWindow('AdShhNativeWindow','AdShh')
+   [uint32]$owner=0
+   if($h -ne 0){[void][AdShhQANative]::GetWindowThreadProcessId($h,[ref]$owner)}
+   if($owner -eq $proc.Id){return [AdShhQANative]::PostMessage($h,0x111,[IntPtr]114,[IntPtr]0)}
+   Start-Sleep -Milliseconds 250
+  }while([DateTime]::UtcNow -lt $deadline)
+  return $false
+ }
+ $proc=Start-Process $target -ArgumentList '--background' -PassThru
+ Check "$Edition default update opt-out" (WaitPreference $false)
+ Check "$Edition update opt-in command" (TogglePreference $proc)
+ Check "$Edition opt-in persisted" (WaitPreference $true)
+ Stop-InstalledAdShh $target
+ Check "$Edition opt-in orderly exit" ($proc.WaitForExit(1000))
+ $proc=Start-Process $target -ArgumentList '--background' -PassThru
+ Check "$Edition opt-in retained after restart" (WaitPreference $true)
+ Check "$Edition update opt-out command" (TogglePreference $proc)
+ Check "$Edition opt-out persisted" (WaitPreference $false)
+ Stop-InstalledAdShh $target
+ Check "$Edition preference test orderly exit" ($proc.WaitForExit(1000))
+}
+
 try{
  & (Join-Path $payload 'Install.ps1') -ValidateOnly
  & (Join-Path $payload 'Install.ps1') -Edition Full -Startup On -DesktopShortcut On -NoLaunch
  CheckInstalled 'Full' $true $true
  MeasureIdle 'Full'
+ TestUpdatePreference 'Full'
  $settings=Join-Path $config 'settings.json'
  Check 'Settings created' (Test-Path $settings)
  $hash=(Get-FileHash $settings).Hash
@@ -66,6 +114,7 @@ try{
  CheckInstalled 'Lite' $false $false
  Check 'Edition switch preserves settings' ((Get-FileHash $settings).Hash -eq $hash)
  MeasureIdle 'Lite'
+ TestUpdatePreference 'Lite'
  $hash=(Get-FileHash $settings).Hash
  & (Join-Path $payload 'Uninstall.ps1') -Confirm:$false
  Check 'Uninstalled executable' (!(Test-Path $target))
