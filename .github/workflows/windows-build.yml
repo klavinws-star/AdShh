@@ -36,9 +36,14 @@ jobs:
           & ./scripts/build-setup.ps1 -Go (Get-Command go.exe).Source -Output $out
           & ./scripts/test-update.ps1 -Binary (Join-Path $out 'payload/AdShh.exe')
           $exe = Join-Path $out 'AdShh-Setup.exe'
-          $p = Start-Process -FilePath $exe -ArgumentList '--smoke-test' -PassThru
-          if (!$p.WaitForExit(60000)) { $p.Kill(); throw 'Setup smoke test timeout' }
-          if ($p.ExitCode -ne 0) { throw 'Setup smoke test failed' }
+          foreach ($lang in 'en','ru') {
+            $p = Start-Process -FilePath $exe -ArgumentList '--smoke-test',"--lang=$lang" -PassThru
+            if (!$p.WaitForExit(60000)) { $p.Kill(); throw "Setup smoke timeout: $lang" }
+            if ($p.ExitCode -ne 0) { throw "Setup smoke failed: $lang" }
+          }
+          $appVersion = (Get-Item (Join-Path $out 'payload/AdShh.exe')).VersionInfo
+          $setupVersion = (Get-Item $exe).VersionInfo
+          if ($appVersion.ProductVersion -ne $setupVersion.ProductVersion -or $appVersion.FileVersion -ne $setupVersion.FileVersion) { throw 'Version metadata mismatch' }
           $publish = Join-Path $env:RUNNER_TEMP 'AdShh-unsigned'
           New-Item -ItemType Directory -Force $publish | Out-Null
           Copy-Item $exe (Join-Path $publish 'AdShh-Setup.exe')

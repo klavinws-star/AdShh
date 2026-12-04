@@ -35,7 +35,7 @@ group=struct.pack('<HHH',0,1,len(imgs))
 for i,(sz,data) in enumerate(imgs):
  group+=struct.pack('<BBBBHHIH',0 if sz==256 else sz,0 if sz==256 else sz,0,0,1,32,len(data),i+1)
 manifest=b'''<?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"><assemblyIdentity version="2.0.0.58" processorArchitecture="*" name="AdShh.Desktop" type="win32"/>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0"><assemblyIdentity version="2.1.0.59" processorArchitecture="*" name="AdShh.Desktop" type="win32"/>
 <trustInfo xmlns="urn:schemas-microsoft-com:asm.v2"><security><requestedPrivileges xmlns="urn:schemas-microsoft-com:asm.v3"><requestedExecutionLevel level="asInvoker" uiAccess="false"/></requestedPrivileges></security></trustInfo>
 <application xmlns="urn:schemas-microsoft-com:asm.v3"><windowsSettings><dpiAwareness xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">PerMonitorV2</dpiAwareness><longPathAware xmlns="http://schemas.microsoft.com/SMI/2016/WindowsSettings">true</longPathAware></windowsSettings></application>
 </assembly>'''
@@ -52,8 +52,8 @@ def block(key,value=b'',children=(),typ=0,vlen=None):
  struct.pack_into('<H',data,0,len(data))
  return bytes(data)
 def st(key,value):return block(key,vstr(value),typ=1,vlen=len(value)+1)
-fixed=struct.pack('<13I',0xFEEF04BD,0x10000,0x20000,58,0x20000,58,0x3f,0,0x40004,1,0,0,0)
-strings=block('StringFileInfo',children=[block('040904B0',children=[st('FileDescription','AdShh desktop audio utility'),st('ProductName','AdShh'),st('FileVersion','2.0.0.58'),st('ProductVersion','2.0.0'),st('OriginalFilename','AdShh.exe'),st('InternalName','AdShh')],typ=1)],typ=1)
+fixed=struct.pack('<13I',0xFEEF04BD,0x10000,0x20001,59,0x20001,59,0x3f,0,0x40004,1,0,0,0)
+strings=block('StringFileInfo',children=[block('040904B0',children=[st('FileDescription','AdShh desktop audio utility'),st('ProductName','AdShh'),st('FileVersion','2.1.0.59'),st('ProductVersion','2.1.0'),st('OriginalFilename','AdShh.exe'),st('InternalName','AdShh')],typ=1)],typ=1)
 translation=block('VarFileInfo',children=[block('Translation',struct.pack('<HH',0x409,1200))],typ=1)
 versioninfo=block('VS_VERSION_INFO',fixed,[strings,translation])
 items=[(3,i+1,data) for i,(sz,data) in enumerate(imgs)] +[(14,1,group),(24,1,manifest),(16,1,versioninfo)]
