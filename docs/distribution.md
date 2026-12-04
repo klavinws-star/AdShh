@@ -5,4 +5,4 @@ Reviewed 2026-11-30. Spotify User Guidelines, item 10, prohibit tools designed t
 https://www.spotify.com/legal/user-guidelines/
 https://www.spotify.com/legal/end-user-agreement/
 
-No public license has been selected. Production signing and independent validation remain pending.
+The maintainer approved the [MIT License](../LICENSE) for project-owned source code on 2026-12-04. This does not grant rights to third-party materials; redistribution rights and asset provenance still require verification. Production signing and independent validation remain pending.

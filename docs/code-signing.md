@@ -16,9 +16,9 @@ See [Security and privacy](../SECURITY.md) and [distribution considerations](dis
 
 ## Outstanding requirements
 
-- Confirm ownership and redistribution rights for all shipped components, including visual/audio assets, and obtain the maintainer's explicit approval of an OSI-approved license.
+- MIT licensing of project-owned source code approved by the maintainer; [LICENSE](../LICENSE) added. Confirm ownership and redistribution rights for every shipped component, including visual/audio assets, before asserting full eligibility.
 - Verify MFA, project reputation and eligibility with SignPath Foundation, including the audio-muting functionality.
-- Verify hosted CI builds and enforce matching product metadata for the app and installer.
+- First hosted CI build [passed](https://github.com/klavinws-star/AdShh/actions/runs/47323046822). Confirm matching product metadata and enforce it in the final signing service.
 - Obtain provider approval and configure the signing pipeline with protected credentials and human approvals.
 - Do not advertise a trusted signature until actual signed binaries have been verified.
 

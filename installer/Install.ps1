@@ -48,6 +48,7 @@ try {
   $from=Join-Path $PSScriptRoot $name;$to=Join-Path $dir $name
   if($from -ne $to){Copy-Item -LiteralPath $from -Destination $to -Force}
  }
+ $license=Join-Path $PSScriptRoot 'LICENSE'; if((Test-Path -LiteralPath $license) -and ($license -ne (Join-Path $dir 'LICENSE'))){Copy-Item -LiteralPath $license -Destination (Join-Path $dir 'LICENSE') -Force}
  if($Startup -ne 'Preserve'){
   $runKey='HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
   $approval='HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
