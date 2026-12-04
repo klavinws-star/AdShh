@@ -50,7 +50,9 @@ jobs:
         shell: powershell
         run: |
           $out = Join-Path $env:RUNNER_TEMP 'AdShh-build'
-          & ./scripts/test-install-lifecycle.ps1 -SetupExe (Join-Path $out 'AdShh-Setup.exe') -ReportDirectory (Join-Path $env:RUNNER_TEMP 'AdShh-lifecycle-report')
+          $previous = Join-Path $env:RUNNER_TEMP 'AdShh-2.0.0-Setup.exe'
+          Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe' -OutFile $previous
+          & ./scripts/test-install-lifecycle.ps1 -SetupExe (Join-Path $out 'AdShh-Setup.exe') -ReportDirectory (Join-Path $env:RUNNER_TEMP 'AdShh-lifecycle-report') -PreviousSetupExe $previous
       - uses: actions/upload-artifact@v4
         if: always()
         with:
