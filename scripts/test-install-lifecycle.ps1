@@ -1,0 +1,83 @@
+param([Parameter(Mandatory=$true)][string]$SetupExe,[Parameter(Mandatory=$true)][string]$ReportDirectory)
+$ErrorActionPreference='Stop'
+# Only disposable GitHub-hosted Windows runners. Never run on a user's existing PC.
+if($env:GITHUB_ACTIONS -ne 'true' -or $env:RUNNER_ENVIRONMENT -ne 'github-hosted'){throw 'Disposable GitHub-hosted runner required'}
+$dir=Join-Path $env:LOCALAPPDATA 'AdShh'
+$config=Join-Path $env:APPDATA 'AdShh'
+$target=Join-Path $dir 'AdShh.exe'
+$runKey='HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$uninstallKey='HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\AdShh'
+$desktop=Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'AdShh.lnk'
+$start=Join-Path ([Environment]::GetFolderPath('Programs')) 'AdShh.lnk'
+$nativeKeys=@('HKCU:\Software\Google\Chrome\NativeMessagingHosts\com.adshh.status','HKCU:\Software\Microsoft\Edge\NativeMessagingHosts\com.adshh.status')
+if((Test-Path $dir) -or (Test-Path $config) -or (Test-Path $uninstallKey) -or (Test-Path $desktop) -or (Test-Path $start) -or (Get-Process AdShh -ErrorAction SilentlyContinue) -or (Get-ItemProperty $runKey -Name AdShh -ErrorAction SilentlyContinue)){throw 'Pre-existing installation or data'}
+foreach($key in $nativeKeys){if(Test-Path $key){throw 'Pre-existing native host'}}
+New-Item -ItemType Directory -Force $ReportDirectory|Out-Null
+$report=Join-Path $ReportDirectory 'lifecycle.txt'
+function Check([string]$Name,[bool]$Condition){if(!$Condition){Add-Content $report "FAIL $Name";throw "FAIL $Name"};Add-Content $report "PASS $Name";Write-Host "PASS $Name"}
+$stage=Join-Path $env:RUNNER_TEMP ('AdShh-lifecycle-'+[guid]::NewGuid().ToString('N'))
+New-Item -ItemType Directory $stage|Out-Null
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+# Inspect actual embedded payload from the built installer without executing extracted code before hash validation.
+$assembly=[Reflection.Assembly]::ReflectionOnlyLoad([IO.File]::ReadAllBytes((Resolve-Path $SetupExe).Path))
+$stream=$assembly.GetManifestResourceStream('AdShh.Payload')
+if(!$stream){throw 'Missing embedded payload'}
+$zip=Join-Path $stage 'payload.zip'
+$file=[IO.File]::Create($zip)
+try{$stream.CopyTo($file)}finally{$file.Dispose();$stream.Dispose()}
+$payload=Join-Path $stage 'payload'
+[IO.Compression.ZipFile]::ExtractToDirectory($zip,$payload)
+. (Join-Path $payload 'Lifecycle.ps1')
+$expected=Test-AdShhPackage (Join-Path $payload 'AdShh.exe') (Join-Path $payload 'SHA256SUMS.txt')
+Check 'Embedded payload checksum' ($expected.Length -eq 64)
+function CheckInstalled($edition,$startup,$shortcut){
+ Check "$edition installed binary" ((Test-Path $target) -and (Get-FileHash $target).Hash -eq $expected)
+ Check "$edition edition setting" ((Get-Content (Join-Path $dir 'edition.txt') -Raw).Trim() -eq $edition)
+ Check "$edition startup preference" (([bool](Get-ItemProperty $runKey -Name AdShh -ErrorAction SilentlyContinue)) -eq $startup)
+ Check "$edition desktop preference" ((Test-Path $desktop) -eq $shortcut)
+ Check "$edition start menu shortcut" (Test-Path $start)
+ Check "$edition uninstall registration" (Test-Path $uninstallKey)
+ Check "$edition bundled license" (Test-Path (Join-Path $dir 'LICENSE'))
+ foreach($key in $nativeKeys){Check "$edition native host registered: $key" (Test-Path $key)}
+}
+function MeasureIdle([string]$edition){
+ $proc=Start-Process $target -ArgumentList '--background' -PassThru
+ Start-Sleep 8
+ Check "$edition process alive" (!$proc.HasExited)
+ $samples=@()
+ for($i=0;$i -lt 6;$i++){
+  $proc.Refresh();if($proc.HasExited){throw "$edition exited while sampling"}
+  $samples+= [pscustomobject]@{Edition=$edition;WorkingSetMiB=[Math]::Round($proc.WorkingSet64/1MB,2);PrivateMiB=[Math]::Round($proc.PrivateMemorySize64/1MB,2);CpuSeconds=$proc.TotalProcessorTime.TotalSeconds;TimeUtc=[DateTime]::UtcNow.ToString('o')}
+  if($i -lt 5){Start-Sleep 2}
+ }
+ $samples | Export-Csv (Join-Path $ReportDirectory "$edition-idle.csv") -NoTypeInformation
+ Stop-InstalledAdShh $target
+ Check "$edition graceful exit" ($proc.WaitForExit(1000))
+}
+try{
+ & (Join-Path $payload 'Install.ps1') -ValidateOnly
+ & (Join-Path $payload 'Install.ps1') -Edition Full -Startup On -DesktopShortcut On -NoLaunch
+ CheckInstalled 'Full' $true $true
+ MeasureIdle 'Full'
+ $settings=Join-Path $config 'settings.json'
+ Check 'Settings created' (Test-Path $settings)
+ $hash=(Get-FileHash $settings).Hash
+ & (Join-Path $payload 'Install.ps1') -Edition Lite -Startup Off -DesktopShortcut Off -NoLaunch
+ CheckInstalled 'Lite' $false $false
+ Check 'Edition switch preserves settings' ((Get-FileHash $settings).Hash -eq $hash)
+ MeasureIdle 'Lite'
+ $hash=(Get-FileHash $settings).Hash
+ & (Join-Path $payload 'Uninstall.ps1') -Confirm:$false
+ Check 'Uninstalled executable' (!(Test-Path $target))
+ Check 'Uninstalled shortcuts' (!(Test-Path $start) -and !(Test-Path $desktop))
+ Check 'Uninstalled registration' (!(Test-Path $uninstallKey))
+ foreach($key in $nativeKeys){Check "Uninstalled native host: $key" (!(Test-Path $key))}
+ Check 'Uninstall preserves settings' ((Get-FileHash $settings).Hash -eq $hash)
+ & (Join-Path $payload 'Install.ps1') -Edition Lite -Startup Off -DesktopShortcut Off -NoLaunch
+ CheckInstalled 'Lite' $false $false
+ Check 'Reinstall preserves settings' ((Get-FileHash $settings).Hash -eq $hash)
+ & (Join-Path $payload 'Uninstall.ps1') -Confirm:$false
+ Add-Content $report 'COMPLETE'
+}finally{
+ if(Test-Path $target){try{& (Join-Path $payload 'Uninstall.ps1') -Confirm:$false}catch{Write-Warning $_}}
+}

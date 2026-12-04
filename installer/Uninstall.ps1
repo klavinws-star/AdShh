@@ -34,7 +34,7 @@ try {
  if(Test-Path $desktop){$shell=New-Object -ComObject WScript.Shell;if($shell.CreateShortcut($desktop).TargetPath -eq $target){Remove-Item -LiteralPath $desktop -Force}}
  . (Join-Path $PSScriptRoot 'NativeHost.ps1')
  Unregister-AdShhNativeHost $dir
- foreach($name in @('AdShh.exe','AdShh.previous.exe','AdShh.previous.sha256','Install.ps1','Lifecycle.ps1','Uninstall.ps1','Uninstall.cmd','Rollback.cmd','Update.ps1','UpdateTrust.ps1','Setup.ps1','Setup.cmd','Setup.ico','SetupLogo.png','update-public-key.xml','NativeHost.ps1')){
+ foreach($name in @('AdShh.exe','AdShh.previous.exe','AdShh.previous.sha256','Install.ps1','Lifecycle.ps1','Uninstall.ps1','Uninstall.cmd','Rollback.cmd','Update.ps1','UpdateTrust.ps1','Setup.ps1','Setup.cmd','Setup.ico','SetupLogo.png','update-public-key.xml','NativeHost.ps1','LICENSE')){
   $path=Join-Path $dir $name
   if(Test-Path -LiteralPath $path -PathType Leaf){Remove-Item -LiteralPath $path -Force}
  }

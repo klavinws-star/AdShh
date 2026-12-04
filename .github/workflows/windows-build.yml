@@ -2,7 +2,7 @@ name: Windows build and verification
 
 on:
   push:
-    branches: [main]
+    branches: [main, dev/2.1]
   pull_request:
   workflow_dispatch:
 
@@ -46,6 +46,17 @@ jobs:
           $files = Get-ChildItem $publish -Filter '*.exe'
           $files | ForEach-Object { (Get-FileHash $_.FullName).Hash.ToLowerInvariant() + '  ' + $_.Name } | Set-Content (Join-Path $publish 'SHA256SUMS.txt') -Encoding ascii
           @("Commit: $env:GITHUB_SHA", (go version)) | Set-Content (Join-Path $publish 'BUILD-INFO.txt') -Encoding ascii
+      - name: Disposable install lifecycle and idle benchmark
+        shell: powershell
+        run: |
+          $out = Join-Path $env:RUNNER_TEMP 'AdShh-build'
+          & ./scripts/test-install-lifecycle.ps1 -SetupExe (Join-Path $out 'AdShh-Setup.exe') -ReportDirectory (Join-Path $env:RUNNER_TEMP 'AdShh-lifecycle-report')
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: AdShh-lifecycle-report
+          path: ${{ runner.temp }}/AdShh-lifecycle-report/
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: AdShh-unsigned-windows-x64
