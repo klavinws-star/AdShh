@@ -141,3 +141,6 @@ powershell -NoProfile -File scripts/test-update.ps1 -Binary ./AdShh.exe
 AdShh is independent of Spotify. Automatic muting may conflict with Spotify's User Guidelines. The stable desktop release is unsigned and does not establish compliance. No public license has been granted. No production update feed or automatic update schedule is configured.
 
 [Distribution considerations](docs/distribution.md) · [Security and privacy](SECURITY.md) · [Roadmap](docs/development/roadmap.md)
+
+
+[Code signing policy](docs/code-signing.md) · [Windows build workflow](.github/workflows/windows-build.yml)

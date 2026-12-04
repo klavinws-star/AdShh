@@ -26,7 +26,10 @@ $csc=Join-Path $env:windir 'Microsoft.NET\Framework64\v4.0.30319\csc.exe'
 $exe=Join-Path $Output 'AdShh-Setup.exe'
 $icon=Join-Path $root 'installer\Setup.ico'
 $source=Join-Path $root 'installer\SetupLauncher.cs'
-& $csc /nologo /target:winexe /platform:anycpu /optimize+ /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/win32icon:$icon" "/resource:$payload,AdShh.Payload" "/out:$exe" $source
+$versionInfo=(Get-Item (Join-Path $stage 'AdShh.exe')).VersionInfo
+$metadata=Join-Path $Output 'SetupAssemblyInfo.cs'
+@("using System.Reflection;",'[assembly: AssemblyTitle("AdShh Setup")]', '[assembly: AssemblyProduct("AdShh")]', ('[assembly: AssemblyVersion("'+$versionInfo.FileVersion+'")]'), ('[assembly: AssemblyFileVersion("'+$versionInfo.FileVersion+'")]'), ('[assembly: AssemblyInformationalVersion("'+$versionInfo.ProductVersion+'")]')) | Set-Content $metadata -Encoding ascii
+& $csc /nologo /target:winexe /platform:anycpu /optimize+ /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "/win32icon:$icon" "/resource:$payload,AdShh.Payload" "/out:$exe" $source $metadata
 if($LASTEXITCODE -ne 0){throw 'Setup build failed'}
 Get-FileHash $exe
 'BUILD COMPLETE'

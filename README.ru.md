@@ -145,3 +145,6 @@ powershell -NoProfile -File scripts/test-update.ps1 -Binary ./AdShh.exe
 ## 09 / Статус проекта
 
 Независимый проект, не аффилированный со Spotify. Приложение работает на уровне системного звука. Сборка не подписана издателем. Автоматическое заглушение может противоречить правилам Spotify; стабильный релиз не означает соответствия этим правилам. Лицензия пока не утверждена. Подробнее: [условия](docs/distribution.md), [безопасность](SECURITY.md), [открытые задачи](docs/development/roadmap.md).
+
+
+[Code signing policy](docs/code-signing.md) · [Windows build workflow](.github/workflows/windows-build.yml)

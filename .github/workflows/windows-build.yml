@@ -1,0 +1,53 @@
+name: Windows build and verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: 'stable'
+          cache: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Browser regression tests
+        run: node --test browser-extension/rules.test.js browser-extension/background.test.js browser-extension/player-content.test.js browser-extension/player-clock.test.js browser-extension/manifest.test.js
+      - name: Build unsigned Windows x64 package
+        shell: powershell
+        env:
+          GOOS: windows
+          GOARCH: amd64
+          CGO_ENABLED: '0'
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP 'AdShh-build'
+          & ./scripts/build-setup.ps1 -Go (Get-Command go.exe).Source -Output $out
+          & ./scripts/test-update.ps1 -Binary (Join-Path $out 'payload/AdShh.exe')
+          $exe = Join-Path $out 'AdShh-Setup.exe'
+          $p = Start-Process -FilePath $exe -ArgumentList '--smoke-test' -PassThru
+          if (!$p.WaitForExit(60000)) { $p.Kill(); throw 'Setup smoke test timeout' }
+          if ($p.ExitCode -ne 0) { throw 'Setup smoke test failed' }
+          $publish = Join-Path $env:RUNNER_TEMP 'AdShh-unsigned'
+          New-Item -ItemType Directory -Force $publish | Out-Null
+          Copy-Item $exe (Join-Path $publish 'AdShh-Setup.exe')
+          Copy-Item (Join-Path $out 'payload/AdShh.exe') (Join-Path $publish 'AdShh.exe')
+          $files = Get-ChildItem $publish -Filter '*.exe'
+          $files | ForEach-Object { (Get-FileHash $_.FullName).Hash.ToLowerInvariant() + '  ' + $_.Name } | Set-Content (Join-Path $publish 'SHA256SUMS.txt') -Encoding ascii
+          @("Commit: $env:GITHUB_SHA", (go version)) | Set-Content (Join-Path $publish 'BUILD-INFO.txt') -Encoding ascii
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AdShh-unsigned-windows-x64
+          path: ${{ runner.temp }}/AdShh-unsigned/
+          if-no-files-found: error
