@@ -1,6 +1,6 @@
 <div align="center">
 
-[English](README.md) · **Русский** · [Сайт](https://klavinws-star.github.io/AdShh/ru.html) · [Описание релиза](https://github.com/klavinws-star/AdShh/releases/tag/v2.0.0)
+[English](README.md) · **Русский** · [Сайт](https://klavinws-star.github.io/AdShh/ru.html) · [Описание релиза](https://github.com/klavinws-star/AdShh/releases/tag/v2.1.0)
 
 
 [![AdShh — More music. Less noise.](docs/media/adshh-animated.svg)](https://klavinws-star.github.io/AdShh/ru.html)
@@ -12,9 +12,9 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 <br>
 
-<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe"><img src="docs/media/action-download.svg" width="230" alt="Скачать AdShh Setup"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/ru.html"><img src="docs/media/action-demo.svg" width="230" alt="Демонстрация"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.svg" width="230" alt="Архитектура"></a>
+<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.1.0/AdShh-Setup.exe"><img src="docs/media/action-download.svg" width="230" alt="Скачать AdShh Setup"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/ru.html"><img src="docs/media/action-demo.svg" width="230" alt="Демонстрация"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.svg" width="230" alt="Архитектура"></a>
 
-<sub>2.0 Стабильный релиз &nbsp; / &nbsp; Windows 11 x64 &nbsp; / &nbsp; Full + Lite &nbsp; / &nbsp; EXE</sub>
+<sub>2.1 Стабильный релиз &nbsp; / &nbsp; Windows 11 x64 &nbsp; / &nbsp; Full + Lite &nbsp; / &nbsp; EXE</sub>
 
 
 </div>
@@ -64,17 +64,17 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 ## 04 / Установка
 
-![Новый установщик AdShh](docs/media/setup-2.0.png)
+![Установщик AdShh 2.1](docs/media/setup-2.1-ru.png)
 
-**[Скачать AdShh-Setup.exe](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe)**
+**[Скачать AdShh-Setup.exe](https://github.com/klavinws-star/AdShh/releases/download/v2.1.0/AdShh-Setup.exe)**
 
 1. Откройте скачанный EXE.
 2. Выберите Full (плеер и обложки) или Lite (компактное меню в трее).
 3. Настройте автозапуск, ярлык и запуск после установки.
 
-Обе редакции используют общий аудиодвижок. Установка для текущего пользователя, без прав администратора.
+Новое в 2.1: двуязычный установщик и опциональные уведомления об обновлениях. Установка обновлений остаётся ручной. Обе редакции используют общий аудиодвижок. Установка для текущего пользователя, без прав администратора.
 
-[Результаты тестирования и ограничения 2.0](docs/2.0-acceptance.md) · [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/SHA256SUMS.txt) · [Безопасность](SECURITY.md)
+[Результаты тестирования и ограничения 2.1](docs/development/2.1-preview.md) · [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.1.0/SHA256SUMS.txt) · [Безопасность](SECURITY.md)
 
 Пакет не подписан. Не отключайте защиту Windows.
 
@@ -111,7 +111,7 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 Владелец проекта подтвердил реальное заглушение рекламы в Full и Lite; Lite проверен на основной Windows и в Windows Sandbox. Чистая установка и удаление проверены на RC1. Финальная сборка 2.0 прошла smoke-тест установщика и автоматические проверки.
 
-[Протокол и ограничения](docs/2.0-acceptance.md) · [История RC1](docs/development/rc1-acceptance.md) · [Шаблон CI](docs/ci/build.yml)
+[Протокол и ограничения](docs/development/2.1-preview.md) · [История RC1](docs/development/rc1-acceptance.md) · [Шаблон CI](docs/ci/build.yml)
 
 ## 07 / От идеи до 2.0
 
@@ -124,6 +124,7 @@ AdShh — компактный аудиоассистент для Windows.<br>
 | Atelier | Нативный интерфейс, обложки, анимированный маскот |
 | Надёжность | Автозапуск, журнал восстановления, кэширование |
 | RC 1 | Установщик, откат, интеграция Chromium, регрессионные тесты |
+| 2.1 Stable | Двуязычный установщик, уведомления, 78 проверок жизненного цикла |
 | 2.0 Stable | Full и Lite, единый EXE, ручные проверки рекламы |
 
 [Все этапы разработки](docs/development/milestones.md) · [CHANGELOG](CHANGELOG.md) · [Roadmap](docs/development/roadmap.md)

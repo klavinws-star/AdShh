@@ -1,6 +1,6 @@
 <div align="center">
 
-**English** · [Русский](README.ru.md) · [Website](https://klavinws-star.github.io/AdShh/) · [Release notes](https://github.com/klavinws-star/AdShh/releases/tag/v2.0.0)
+**English** · [Русский](README.ru.md) · [Website](https://klavinws-star.github.io/AdShh/) · [Release notes](https://github.com/klavinws-star/AdShh/releases/tag/v2.1.0)
 
 
 [![AdShh — More music. Less noise.](docs/media/adshh-animated.en.svg)](https://klavinws-star.github.io/AdShh/)
@@ -10,9 +10,9 @@
 AdShh is a native Windows audio companion that mutes Spotify ad breaks<br>
 and restores audio when music resumes.
 
-<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe"><img src="docs/media/action-download.en.svg" width="230" alt="Download AdShh"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.en.svg" width="230" alt="Live demo"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.en.svg" width="230" alt="Architecture"></a>
+<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.1.0/AdShh-Setup.exe"><img src="docs/media/action-download.en.svg" width="230" alt="Download AdShh"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.en.svg" width="230" alt="Live demo"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.en.svg" width="230" alt="Architecture"></a>
 
-<sub>2.0 Stable &nbsp; / &nbsp; Windows 11 x64 &nbsp; / &nbsp; Full + Lite &nbsp; / &nbsp; EXE</sub>
+<sub>2.1 Stable &nbsp; / &nbsp; Windows 11 x64 &nbsp; / &nbsp; Full + Lite &nbsp; / &nbsp; EXE</sub>
 
 
 </div>
@@ -66,15 +66,15 @@ Extract the ZIP, open `chrome://extensions` or `edge://extensions`, enable Devel
 
 ## 04 / Installation
 
-![New AdShh installer (Russian interface)](docs/media/setup-2.0.png)
+![AdShh 2.1 installer (English interface)](docs/media/setup-2.1-en.png)
 
-1. [Download AdShh-Setup.exe](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe).
+1. [Download AdShh-Setup.exe](https://github.com/klavinws-star/AdShh/releases/download/v2.1.0/AdShh-Setup.exe).
 2. Select Full (player and artwork) or Lite (compact tray menu).
 3. Choose startup, desktop shortcut and launch options.
 
-Both editions share the same audio engine. Per-user installation, no administrator privileges required.
+New in 2.1: bilingual setup and optional stable release notifications. Update installation remains manual. Both editions share the same audio engine. Per-user installation, no administrator privileges required.
 
-[QA evidence and 2.0 limitations](docs/2.0-acceptance.md) · [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/SHA256SUMS.txt) · [Security](SECURITY.md)
+[QA evidence and 2.1 limitations](docs/development/2.1-preview.md) · [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.1.0/SHA256SUMS.txt) · [Security](SECURITY.md)
 
 Unsigned package. Do not disable Windows security.
 
@@ -108,7 +108,7 @@ The desktop app uses a dedicated audio worker and independent packages for audio
 
 Full and Lite ad muting was manually confirmed by the maintainer; Lite was checked on the primary Windows system and Windows 11 Sandbox. Clean installation and removal were verified on RC1. The final 2.0 build passed the EXE setup smoke test and automated regression tests.
 
-[Acceptance record and limits](docs/2.0-acceptance.md) · [Historical RC1](docs/development/rc1-acceptance.md) · [CI template](docs/ci/build.yml)
+[Acceptance record and limits](docs/development/2.1-preview.md) · [Historical RC1](docs/development/rc1-acceptance.md) · [CI template](docs/ci/build.yml)
 
 ## 07 / From prototype to 2.0
 
@@ -119,6 +119,7 @@ Full and Lite ad muting was manually confirmed by the maintainer; Lite was check
 | Atelier | Native UI, artwork and animated mascot |
 | Reliability | Startup, recovery journal and caching |
 | RC 1 | Installer, rollback, Chromium integration and regression tests |
+| 2.1 Stable | Bilingual setup, release notifications and 78 lifecycle assertions |
 | 2.0 Stable | Full and Lite, single-file EXE and manual playback acceptance |
 
 [Development milestones](docs/development/milestones.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/development/roadmap.md)

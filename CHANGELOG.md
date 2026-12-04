@@ -1,3 +1,11 @@
+## 2.1.0 — Bilingual setup and update notifications
+
+- English/Russian setup with system locale detection and manual switching.
+- Manual and opt-in automatic stable-release checks in Full and Lite; installation remains manual.
+- 78 hosted lifecycle assertions, 10 signed-manifest tests, both installer locales and browser regression tests passed.
+- Maintainer reported successful testing on both Windows systems.
+- Unsigned package; SignPath approval pending.
+
 ## 2.0.0 — Full & Lite
 
 - First stable-channel Windows x64 release after maintainer-reported real ad muting in Full and Lite, including Lite on the primary and sandbox Windows systems.
