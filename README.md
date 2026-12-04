@@ -1,145 +1,143 @@
 <div align="center">
 
-[![AdShh — More music. Less noise.](docs/media/adshh-animated.svg)](https://klavinws-star.github.io/AdShh/)
+**English** · [Русский](README.ru.md) · [Website](https://klavinws-star.github.io/AdShh/) · [Release notes](https://github.com/klavinws-star/AdShh/releases/tag/v2.0.0)
 
-## Музыка продолжается. Рекламный шум затихает.
 
-AdShh — компактный аудиоассистент для Windows.<br>
-Автоматическое заглушение рекламных пауз и удобное управление музыкой.
+[![AdShh — More music. Less noise.](docs/media/adshh-animated.en.svg)](https://klavinws-star.github.io/AdShh/)
 
-<br>
+## Let the music play. Let the noise fade.
 
-<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe"><img src="docs/media/action-download.svg" width="230" alt="Скачать AdShh Setup"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.svg" width="230" alt="Демонстрация"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.svg" width="230" alt="Архитектура"></a>
+AdShh is a native Windows audio companion that mutes Spotify ad breaks<br>
+and restores audio when music resumes.
+
+<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe"><img src="docs/media/action-download.en.svg" width="230" alt="Download AdShh"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.en.svg" width="230" alt="Live demo"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.en.svg" width="230" alt="Architecture"></a>
 
 <sub>2.0 Stable &nbsp; / &nbsp; Windows 11 x64 &nbsp; / &nbsp; Full + Lite &nbsp; / &nbsp; EXE</sub>
 
-[Расширение Chrome / Edge](#03--adshh-browser) &nbsp; · &nbsp; [English](README.en.md) &nbsp; · &nbsp; [История разработки](docs/development/milestones.md) &nbsp; · &nbsp; [Архитектура](docs/architecture/overview.md)
 
 </div>
 
 <br>
 
-## 01 / В действии
+## 01 / In action
 
-[![Видеопрезентация AdShh](docs/media/product-film-poster.jpg)](https://klavinws-star.github.io/AdShh/#product-film)
+[![Watch the AdShh product film](docs/media/product-film-poster.jpg)](https://klavinws-star.github.io/AdShh/#product-film)
 
 <div align="center">
 
-**[▶ Смотреть ролик со звуком](https://klavinws-star.github.io/AdShh/#product-film)**
+**[▶ Watch with sound](https://klavinws-star.github.io/AdShh/#product-film)**
 
-<sub>45 секунд · интерфейс, заглушение, настройки и медиаконтроль</sub>
+<sub>45 seconds · actual application footage · Russian captions</sub>
 
 </div>
 
 <br>
 
+## 02 / One compact window
 
-## 02 / Одно окно. Больше возможностей.
+<table>
+<tr>
+<td width="37%" align="center"><img src="docs/media/desktop-idle.png" width="290" alt="Actual AdShh RC 1 interface"></td>
+<td width="63%">
+<h3>Quiet by design</h3>
+<p><strong>Automatic muting</strong><br>Local audio-session control without skipping advertisements.</p>
+<p><strong>Media controls</strong><br>Playback, track information and album artwork.</p>
+<p><strong>Personalization</strong><br>Animated mascot, startup options and local statistics.</p>
+<p><strong>Browser integration</strong><br>Standalone Chrome and Edge extension with three window layouts.</p>
+</td></tr></table>
 
-![Интерфейс RC 1 и его возможности](docs/media/interface-guide.svg)
-
-![Принцип заглушения и восстановления звука](docs/media/audio-flow.svg)
-
-**Автозаглушение:** звук возвращается после рекламной паузы. **Медиаконтроль:** треки, обложки, воспроизведение. **Персонализация:** настройки, автозапуск и статистика. **Браузер:** самостоятельное расширение Chrome и Edge с тремя режимами интерфейса.
-
-<sub>На скриншоте — приложение RC 1. Схема ниже демонстрирует принцип работы.</sub>
+<sub>The screenshot shows the actual RC 1 app; the animated banner is an illustrative demo.</sub>
 
 <br>
 
 ## 03 / AdShh Browser
 
-**Тот же AdShh — прямо в Chrome и Edge.** Расширение работает самостоятельно, без обязательной установки Windows-приложения. Локальное заглушение рекламных пауз Spotify Web, анимированный маскот и управление музыкой при наличии поддерживаемых элементов плеера.
+**The same AdShh — directly in Chrome and Edge.** The extension can run independently of the Windows app. Local Spotify Web ad-break muting, animated mascot and supported media controls.
 
-[![Три режима интерфейса AdShh Browser](docs/media/browser-showcase.svg)](browser-extension/README.md)
+[![Three AdShh Browser layouts](docs/media/browser-showcase.svg)](browser-extension/README.md)
 
-<a href="https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip"><img src="docs/media/action-browser.svg" width="205" alt="Скачать расширение ZIP"></a> · [Инструкция](browser-extension/README.md) · [Страница релиза](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
+[**Download extension ZIP**](https://github.com/klavinws-star/AdShh/releases/download/browser-v0.5.0-preview/AdShh-Browser-0.5.0-preview.zip) · [Installation](browser-extension/README.md) · [Release](https://github.com/klavinws-star/AdShh/releases/tag/browser-v0.5.0-preview)
 
-Распакуйте ZIP, откройте `chrome://extensions` или `edge://extensions`, включите режим разработчика и загрузите распакованную папку.
+Extract the ZIP, open `chrome://extensions` or `edge://extensions`, enable Developer mode and load the unpacked folder.
 
-<sub>Preview · демонстрационные данные трека на скриншотах · не опубликовано в Chrome Web Store.</sub>
+<sub>Preview · demonstration track data in screenshots · not a Chrome Web Store release.</sub>
 
 <br>
 
-## 04 / Установка
+## 04 / Installation
 
-![Новый установщик AdShh](docs/media/setup-2.0.png)
+![New AdShh installer (Russian interface)](docs/media/setup-2.0.png)
 
-**[Скачать AdShh-Setup.exe](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe)**
+1. [Download AdShh-Setup.exe](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe).
+2. Select Full (player and artwork) or Lite (compact tray menu).
+3. Choose startup, desktop shortcut and launch options.
 
-1. Откройте скачанный EXE.
-2. Выберите Full (плеер и обложки) или Lite (компактное меню в трее).
-3. Настройте автозапуск, ярлык и запуск после установки.
+Both editions share the same audio engine. Per-user installation, no administrator privileges required.
 
-Обе редакции используют общий аудиодвижок. Установка для текущего пользователя, без прав администратора.
+[QA evidence and 2.0 limitations](docs/2.0-acceptance.md) · [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/SHA256SUMS.txt) · [Security](SECURITY.md)
 
-[Результаты тестирования и ограничения 2.0](docs/2.0-acceptance.md) · [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/SHA256SUMS.txt) · [Безопасность](SECURITY.md)
+Unsigned package. Do not disable Windows security.
 
-Пакет не подписан. Не отключайте защиту Windows.
-
-## 05 / Архитектура
+## 05 / Architecture
 
 **Go · Win32 · Core Audio · COM · WinRT · PowerShell · JavaScript**
 
-Нативная архитектура, отдельные модули аудиосессий, декодирования обложек, хранения данных и восстановления звука. Опциональное расширение Chromium, установщик с откатом, проверка подписанных пакетов.
-
-
-![Нативный аудиодвижок и браузерная интеграция](docs/media/architecture-flow.svg)
-
-[Подробное описание архитектуры](docs/architecture/overview.md)
-
-| Компонент | Назначение |
-| --- | --- |
-| [cmd/adshh](cmd/adshh) | Приложение, UI и Windows-адаптеры |
-| [internal/audio](internal/audio) | Логика аудиосессий |
-| [internal/artwork](internal/artwork) | Декодирование обложек и ограничения размеров |
-| [internal/recovery](internal/recovery) | Журнал и безопасное восстановление аудиосессий |
-| [internal/storage](internal/storage) | Атомарная запись и фоновое сохранение |
-| [browser-extension](browser-extension) | Расширение Chromium |
-| [installer](installer) | Установка, обновление и откат |
-| [scripts](scripts) | Проверки для разработчика |
-| [docs](docs) | Архитектура и этапы |
+The desktop app uses a dedicated audio worker and independent packages for audio-session ownership, artwork, recovery and persistence. Chromium integration uses optional Native Messaging. The installer supports rollback and signed-manifest validation.
 
 
 
-## 06 / Надёжность и тестирование
-
-![208 Go тестов и подтестов, 12 тестов Chromium, 10 проверок Update Trust](docs/media/test-results.svg)
-
-Все перечисленные проверки пройдены локально. На ранней сборке RC 1 проверены установка, удаление, сохранение настроек и связь с Chrome. Опубликованная сборка прошла тесты и проверку пакета; отдельная повторная установка и измерение задержки на реальной рекламе ещё впереди.
-
-[Отчёт RC 1](RC1-ACCEPTANCE.md) · [Шаблон CI](docs/ci/build.yml) (пока не активирован)
-
-<br>
-
-## 07 / От идеи до RC 1
-
-![Этапы разработки по истории версий](docs/media/development-flow.svg)
-
-| Этап | Результат |
+| Module | Responsibility |
 | :--- | :--- |
-| Прототип | Управление аудиосессиями Windows |
-| Аудиодвижок | Распознавание пауз и подтверждение состояния звука |
-| Atelier | Нативный интерфейс, обложки, анимированный маскот |
-| Надёжность | Автозапуск, журнал восстановления, кэширование |
-| RC 1 | Установщик, откат, интеграция Chromium, регрессионные тесты |
-| Публикация | Модульная структура кода, интерактивная презентация и ролик |
+| [cmd/adshh](cmd/adshh) | Native Windows UI, integration and platform adapters |
+| [internal/audio](internal/audio) | Session ownership and mute scheduling |
+| [internal/artwork](internal/artwork) | Bounded artwork decoding and resizing |
+| [internal/recovery](internal/recovery) | Ownership journal and explicit recovery |
+| [internal/storage](internal/storage) | Background persistence and atomic writes |
+| [browser-extension](browser-extension) | Chromium extension and optional reporting |
+| [installer](installer) | Installation, rollback and update validation |
 
-[Все этапы разработки](docs/development/milestones.md) · [CHANGELOG](CHANGELOG.md) · [Roadmap](ROADMAP.md)
+[Architecture details](docs/architecture/overview.md)
 
 <br>
 
+## 06 / Reliability and testing
 
-## 08 / Сборка из исходников
+| Desktop regression suite | Browser logic | Update manifest |
+| :---: | :---: | :---: |
+| 5 Go packages passed | 28 tests passed | 10 checks passed |
 
-Go 1.23 или новее, Windows и Node.js для браузерных тестов.
+Full and Lite ad muting was manually confirmed by the maintainer; Lite was checked on the primary Windows system and Windows 11 Sandbox. Clean installation and removal were verified on RC1. The final 2.0 build passed the EXE setup smoke test and automated regression tests.
 
-~~~powershell
+[Acceptance record and limits](docs/2.0-acceptance.md) · [Historical RC1](docs/development/rc1-acceptance.md) · [CI template](docs/ci/build.yml)
+
+## 07 / From prototype to 2.0
+
+| Stage | Result |
+| :--- | :--- |
+| Prototype | Windows audio-session control |
+| Audio engine | Detection and verified mute ownership |
+| Atelier | Native UI, artwork and animated mascot |
+| Reliability | Startup, recovery journal and caching |
+| RC 1 | Installer, rollback, Chromium integration and regression tests |
+| 2.0 Stable | Full and Lite, single-file EXE and manual playback acceptance |
+
+[Development milestones](docs/development/milestones.md) · [Changelog](CHANGELOG.md) · [Roadmap](docs/development/roadmap.md)
+
+<br>
+
+## 08 / Build from source
+
+Use Go 1.23 or newer on Windows and Node.js for browser tests.
+
+```powershell
 go test -count=1 ./...
 go build -trimpath -ldflags '-s -w -H windowsgui' -o AdShh.exe ./cmd/adshh
 node --test browser-extension/rules.test.js browser-extension/background.test.js
 powershell -NoProfile -File scripts/test-update.ps1 -Binary ./AdShh.exe
-~~~
+```
 
-## 09 / Статус проекта
+## 09 / Project status
 
-Независимый проект, не аффилированный со Spotify. Приложение работает на уровне системного звука. Сборка не подписана издателем. Автоматическое заглушение может противоречить правилам Spotify; предварительный релиз не означает соответствия этим правилам. Лицензия пока не утверждена. Подробнее: [условия](docs/distribution.md), [безопасность](SECURITY.md), [открытые задачи](ROADMAP.md).
+AdShh is independent of Spotify. Automatic muting may conflict with Spotify's User Guidelines. The stable desktop release is unsigned and does not establish compliance. No public license has been granted. No production update feed or automatic update schedule is configured.
+
+[Distribution considerations](docs/distribution.md) · [Security and privacy](SECURITY.md) · [Roadmap](docs/development/roadmap.md)

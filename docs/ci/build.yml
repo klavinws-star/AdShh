@@ -44,7 +44,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           go test -c -o test-target.exe ./cmd/adshh
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          Copy-Item README.md, README.en.md, README.ru.md, CHANGELOG.md, SECURITY.md, RC1-ACCEPTANCE.md dist/
+          Copy-Item README.md, README.ru.md, CHANGELOG.md, SECURITY.md, docs/development/rc1-acceptance.md dist/
           Copy-Item installer/* dist/ -Recurse
           New-Item -ItemType Directory -Force dist/browser-extension | Out-Null
           Get-ChildItem browser-extension -Force | Where-Object { $_.Name -notlike '*.test.js' } | Copy-Item -Destination dist/browser-extension/ -Recurse

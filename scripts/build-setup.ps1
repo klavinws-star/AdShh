@@ -15,7 +15,7 @@ Copy-Item (Join-Path $root 'installer\*.ps1') $stage -Force
 Copy-Item (Join-Path $root 'installer\*.cmd') $stage -Force
 Copy-Item (Join-Path $root 'installer\Setup.ico'),(Join-Path $root 'installer\SetupLogo.png') $stage -Force
 Copy-Item (Join-Path $root 'browser-extension') $stage -Recurse -Force
-Copy-Item (Join-Path $root 'SECURITY.md'),(Join-Path $root 'RC1-ACCEPTANCE.md'),(Join-Path $root 'CHANGELOG.md') $stage
+Copy-Item (Join-Path $root 'SECURITY.md'),(Join-Path $root 'docs/development/rc1-acceptance.md'),(Join-Path $root 'CHANGELOG.md') $stage
 $hash=(Get-FileHash (Join-Path $stage 'AdShh.exe')).Hash.ToLowerInvariant()
 Set-Content (Join-Path $stage 'SHA256SUMS.txt') "$hash  AdShh.exe" -Encoding ASCII
 Add-Type -AssemblyName System.IO.Compression.FileSystem

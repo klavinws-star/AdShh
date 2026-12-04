@@ -70,7 +70,7 @@ AdShh 2.0 Atelier Beta 10 — lightweight Windows desktop audio utility. English
 - Play several songs with distinct album artwork; show/hide the dashboard, switch tracks during loading and verify no stale artwork.
 - Verify F1 `Artwork backend`, `Artwork`, `Artwork attempts`; if no thumbnail is exposed, confirm placeholder.
 - Verify playback metadata stays responsive during cover retrieval and ad detection still functions.
-- Build the optional native x64 edition using `BUILD_NATIVE_X64.bat` on a Windows SDK host; repeat acceptance tests.
+- Build the optional native x64 edition using `scripts/build-native-x64.bat` on a Windows SDK host; repeat acceptance tests.
 
 ## Beta 15 specific
 

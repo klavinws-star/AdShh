@@ -22,4 +22,4 @@ Record which browser is in use, the selected interface mode, and whether the iss
 
 Redact account identifiers, access tokens, personal paths and unrelated browser data. Do not publish full browser storage, cookies, or private logs. Follow [SECURITY.md](../SECURITY.md) for security-related reports.
 
-See the [RC acceptance report](../RC1-ACCEPTANCE.md) and [browser installation guide](../browser-extension/README.md) for known verification boundaries.
+See the [RC acceptance report](development/rc1-acceptance.md) and [browser installation guide](../browser-extension/README.md) for known verification boundaries.

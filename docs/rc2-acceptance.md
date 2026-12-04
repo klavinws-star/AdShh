@@ -18,4 +18,4 @@
 
 Full and Lite share the same audio detection, mute ownership, media signals and recovery engine. Lite omits the full player UI and artwork worker. This architectural choice does not establish measured equivalence of real ad performance. Full GUI lifecycle, live Lite playback, audible latency, Windows 10, multiple endpoints, sleep/reboot, forced termination, accessibility and production code signing remain to be verified. No production signed update feed is configured. Browser preview testing is separate. This is a release candidate, not an unconditional stable certification.
 
-See [historical RC1 record](../RC1-ACCEPTANCE.md) and [security guidance](../SECURITY.md).
+See [historical RC1 record](development/rc1-acceptance.md) and [security guidance](../SECURITY.md).

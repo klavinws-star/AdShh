@@ -9,8 +9,9 @@
 - [x] Command entry point and independent audio, artwork, storage and recovery packages
 - [x] Repository banner and idle desktop screenshot
 
-## Before stable release
-- [ ] Real Spotify and browser playback acceptance
+## Post-release validation
+- [x] Maintainer-reported desktop Full and Lite playback acceptance
+- [ ] Independent desktop and browser playback validation
 - [ ] Reboot, sleep and audio endpoint tests
 - [ ] Independent Windows 10/11 and architecture compatibility tests
 - [ ] Code signing, production update trust and feed

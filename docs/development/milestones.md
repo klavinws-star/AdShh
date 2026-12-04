@@ -14,4 +14,4 @@ These milestones are reconstructed from the actual version history, not fabricat
 | Release candidate | RC 1 | Install/uninstall, isolated Chrome, regression tests |
 | Repository organization | post-RC 1 | Standard cmd layout; audio, artwork, storage and recovery module extraction |
 
-See [CHANGELOG](../../CHANGELOG.md) for version-specific changes and [RC 1 acceptance](../../RC1-ACCEPTANCE.md) for verified and pending checks.
+See [CHANGELOG](../../CHANGELOG.md) for version-specific changes and [RC 1 acceptance](rc1-acceptance.md) for verified and pending checks.

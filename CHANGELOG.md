@@ -29,7 +29,7 @@
 ## 2.0.0-rc.1
 
 - RC version support in signed updater; preflight checks before stopping app; uninstall recovery refusal restarts app if needed.
-- Real uninstall/reinstall and isolated Chrome Native Messaging test passed. See RC1-ACCEPTANCE.md.
+- Real uninstall/reinstall and isolated Chrome Native Messaging test passed. See docs/development/rc1-acceptance.md.
 
 ## Beta 45 - Optional native browser status
 

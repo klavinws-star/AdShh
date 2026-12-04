@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 where go >nul 2>nul || (echo Go is required. & exit /b 1)
 go test ./... || exit /b 1
 set GOOS=windows

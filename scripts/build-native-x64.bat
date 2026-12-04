@@ -1,6 +1,6 @@
 @echo off
 setlocal
-cd /d "%~dp0"
+cd /d "%~dp0.."
 rem Run in an x64 Native Tools Command Prompt for Visual Studio 2022.
 rem Requires MSVC, Windows SDK (C++/WinRT headers), and Go.
 where cl >nul 2>nul || (echo Use the x64 Native Tools Command Prompt for VS. & exit /b 1)
