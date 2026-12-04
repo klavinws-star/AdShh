@@ -24,7 +24,8 @@ internal static class SetupLauncher {
    string ps=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System),"WindowsPowerShell","v1.0","powershell.exe");
    string setup=Path.Combine(dir,"Setup.ps1");
    bool smoke=Array.IndexOf(args,"--smoke-test")>=0;
-   var info=new ProcessStartInfo(ps,"-NoProfile -STA -ExecutionPolicy Bypass -WindowStyle Hidden -File \""+setup+"\""+(smoke?" -SmokeTest":""));
+   string locale=Array.IndexOf(args,"--lang=en")>=0?" -Language en":Array.IndexOf(args,"--lang=ru")>=0?" -Language ru":"";
+   var info=new ProcessStartInfo(ps,"-NoProfile -STA -ExecutionPolicy Bypass -WindowStyle Hidden -File \""+setup+"\""+(smoke?" -SmokeTest":"")+locale);
    info.UseShellExecute=false; info.CreateNoWindow=true; info.WorkingDirectory=dir;
    using(Process process=Process.Start(info)){process.WaitForExit();return process.ExitCode;}
   }catch(Exception e){MessageBox.Show(e.Message,"AdShh Setup",MessageBoxButtons.OK,MessageBoxIcon.Error);return 1;}

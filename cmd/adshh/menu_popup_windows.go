@@ -33,9 +33,9 @@ func popupMenu() {
 		atelierPopupRegistered = true
 	}
 	app.mu.Lock()
-	enabled, status, count, compat, cue, mascot := app.cfg.Enabled, app.status, app.cfg.Count, app.cfg.Compatibility, !app.cfg.AdCueOff, !app.cfg.MascotOff
+	enabled, status, count, compat, cue, mascot, autoUpdate := app.cfg.Enabled, app.status, app.cfg.Count, app.cfg.Compatibility, !app.cfg.AdCueOff, !app.cfg.MascotOff, app.cfg.AutoUpdateCheck
 	app.mu.Unlock()
-	atelierPopupRows = editionRows(atelierMenuRows(enabled, regAutoIsOn(), compat, status, fmt.Sprintf(tr("Рекламных блоков: %d"), count), cue, mascot), liteEdition)
+	atelierPopupRows = editionRows(atelierMenuRows(enabled, regAutoIsOn(), compat, status, fmt.Sprintf(tr("Рекламных блоков: %d"), count), cue, mascot, autoUpdate), liteEdition)
 	var pt point
 	user32.NewProc("GetCursorPos").Call(uintptr(unsafe.Pointer(&pt)))
 	visible, _, _ := pIsWindowVisible.Call(app.hwnd)

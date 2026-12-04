@@ -17,44 +17,45 @@ import (
 )
 
 const (
-	WM_DESTROY        = 0x0002
-	WM_PAINT          = 0x000F
-	WM_CLOSE          = 0x0010
-	WM_COMMAND        = 0x0111
-	WM_LBUTTONUP      = 0x0202
-	WM_RBUTTONUP      = 0x0205
-	WM_LBUTTONDBLCLK  = 0x0203
-	WM_APP            = 0x8000
-	WM_USER_UPDATE    = WM_APP + 11
-	WM_USER_TRAY      = WM_APP + 12
-	WM_USER_SHOW      = WM_APP + 13
-	WM_TIMER          = 0x0113
-	WM_POWERBROADCAST = 0x0218
-	SW_HIDE           = 0
-	SW_SHOW           = 5
-	SW_SHOWNORMAL     = 1
-	NIM_ADD           = 0
-	NIM_MODIFY        = 1
-	NIM_DELETE        = 2
-	NIF_MESSAGE       = 1
-	NIF_ICON          = 2
-	NIF_TIP           = 4
-	MF_STRING         = 0
-	MF_SEPARATOR      = 0x800
-	MF_CHECKED        = 8
-	MF_GRAYED         = 1
-	TPM_RIGHTBUTTON   = 2
-	TPM_BOTTOMALIGN   = 0x20
-	DT_SINGLELINE     = 0x20
-	DT_VCENTER        = 4
-	DT_LEFT           = 0
-	DT_RIGHT          = 2
-	WS_OVERLAPPED     = 0
-	WS_CAPTION        = 0xC00000
-	WS_SYSMENU        = 0x80000
-	WS_MINIMIZEBOX    = 0x20000
-	WS_VISIBLE        = 0x10000000
-	COLOR_BACKGROUND  = 0x000C0F11
+	WM_DESTROY           = 0x0002
+	WM_PAINT             = 0x000F
+	WM_CLOSE             = 0x0010
+	WM_COMMAND           = 0x0111
+	WM_LBUTTONUP         = 0x0202
+	WM_RBUTTONUP         = 0x0205
+	WM_LBUTTONDBLCLK     = 0x0203
+	WM_APP               = 0x8000
+	WM_USER_UPDATE       = WM_APP + 11
+	WM_USER_TRAY         = WM_APP + 12
+	WM_USER_SHOW         = WM_APP + 13
+	WM_RELEASE_AVAILABLE = WM_APP + 14
+	WM_TIMER             = 0x0113
+	WM_POWERBROADCAST    = 0x0218
+	SW_HIDE              = 0
+	SW_SHOW              = 5
+	SW_SHOWNORMAL        = 1
+	NIM_ADD              = 0
+	NIM_MODIFY           = 1
+	NIM_DELETE           = 2
+	NIF_MESSAGE          = 1
+	NIF_ICON             = 2
+	NIF_TIP              = 4
+	MF_STRING            = 0
+	MF_SEPARATOR         = 0x800
+	MF_CHECKED           = 8
+	MF_GRAYED            = 1
+	TPM_RIGHTBUTTON      = 2
+	TPM_BOTTOMALIGN      = 0x20
+	DT_SINGLELINE        = 0x20
+	DT_VCENTER           = 4
+	DT_LEFT              = 0
+	DT_RIGHT             = 2
+	WS_OVERLAPPED        = 0
+	WS_CAPTION           = 0xC00000
+	WS_SYSMENU           = 0x80000
+	WS_MINIMIZEBOX       = 0x20000
+	WS_VISIBLE           = 0x10000000
+	COLOR_BACKGROUND     = 0x000C0F11
 )
 
 type point struct{ X, Y int32 }
@@ -738,6 +739,14 @@ func onCommand(id uint16) {
 		saveConfig()
 		repaint()
 		notify(NIM_MODIFY)
+	case 113:
+		checkReleaseFromMenu()
+	case 114:
+		app.mu.Lock()
+		app.cfg.AutoUpdateCheck = !app.cfg.AutoUpdateCheck
+		app.mu.Unlock()
+		saveConfig()
+		signalReleaseCheck()
 	case 111:
 		app.mu.Lock()
 		c := app.cfg
@@ -1000,6 +1009,9 @@ func wndProc(hwnd uintptr, m uint32, w, l uintptr) uintptr {
 	case WM_PAINT:
 		paintDashboard(hwnd)
 		return 0
+	case WM_RELEASE_AVAILABLE:
+		showReleaseNotification(hwnd)
+		return 0
 	case WM_USER_SHOW:
 		showDashboard()
 		return 0
@@ -1252,6 +1264,7 @@ func launch() {
 	mediaCtx, mediaCancel := context.WithCancel(context.Background())
 	defer mediaCancel()
 	go mediaWorker(mediaCtx, hwnd)
+	go releaseCheckWorker(mediaCtx, hwnd)
 	if !liteEdition {
 		go artworkWorker(mediaCtx, hwnd)
 	}

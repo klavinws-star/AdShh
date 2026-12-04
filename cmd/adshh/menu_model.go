@@ -15,7 +15,7 @@ func atelierMenuRows(enabled, auto, compat bool, status, count string, cue ...bo
 		{102, label, "power", enabled, false, false}, {103, "Запуск с Windows", "windows", auto, false, false},
 		{201, "", "", false, true, true}, {202, status, "brand", false, true, false}, {203, count, "mute", false, true, false}, {204, "", "", false, true, true},
 		{101, "Открыть AdShh", "brand", false, false, false}, {105, "Отключить защиту и вернуть звук", "volume-high", false, false, false},
-		{106, "Диагностика", "settings", false, false, false}, {107, "Режим совместимости", "check", compat, false, false}, {108, "English / Русский", "more", false, false, false},
+		{106, "Диагностика", "settings", false, false, false}, {107, "Режим совместимости", "check", compat, false, false}, {108, "English / Русский", "more", false, false, false}, {113, "Проверить обновления", "clock", false, false, false},
 		{205, "", "", false, true, true}, {104, "Выход", "power", false, false, false},
 	}
 	if len(cue) > 0 {
@@ -23,6 +23,9 @@ func atelierMenuRows(enabled, auto, compat bool, status, count string, cue ...bo
 	}
 	if len(cue) > 1 {
 		rows = append(rows[:len(rows)-2], atelierMenuRow{110, "Анимация котика", "check", cue[1], false, false}, atelierMenuRow{111, "Статистика", "clock", false, false, false}, atelierMenuRow{112, "Восстановление звука", "volume-high", false, false, false}, rows[len(rows)-2], rows[len(rows)-1])
+	}
+	if len(cue) > 2 {
+		rows = append(rows[:len(rows)-2], atelierMenuRow{114, "Проверять обновления автоматически", "check", cue[2], false, false}, rows[len(rows)-2], rows[len(rows)-1])
 	}
 	return rows
 }
@@ -35,7 +38,7 @@ func menuScale(n int32, dpi uintptr) int32 {
 
 // A custom popup shares the dashboard's coordinate space and palette.
 const menuWidth int32 = 278
-const menuHeight int32 = 349
+const menuHeight int32 = 377
 const menuHeader int32 = 38
 
 func menuLayout(rows []atelierMenuRow) []box {
@@ -106,5 +109,5 @@ func menuPlacement(work, anchor box, w, h, gap int32, side bool) box {
 
 // Whether this row displays a switch in the custom settings popup.
 func (r atelierMenuRow) hasToggle() bool {
-	return r.id == 102 || r.id == 103 || r.id == 107 || r.id == 109 || r.id == 110
+	return r.id == 102 || r.id == 103 || r.id == 107 || r.id == 109 || r.id == 110 || r.id == 114
 }

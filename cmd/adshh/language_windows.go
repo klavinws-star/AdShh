@@ -23,6 +23,12 @@ func tr(s string) string {
 }
 
 var translations = map[string]string{
+	"Проверять обновления автоматически":                                                                             "Automatic update checks",
+	"Доступно обновление AdShh %s. Откройте меню и выберите проверку обновлений.":                                    "AdShh %s is available. Open the menu and choose Check for updates.",
+	"Проверить обновления":                                                                                           "Check for updates",
+	"Не удалось проверить обновления. Попробуйте позже.":                                                             "Unable to check for updates. Please try again later.",
+	"Доступна версия %s. Сейчас установлена %s.\n\nОткрыть официальный релиз GitHub? Установка выполняется вручную.": "Version %s is available. You have %s.\n\nOpen the official GitHub release? Installation is manual.",
+	"Установлена актуальная версия AdShh (%s).":                                                                      "You have the latest version of AdShh (%s).",
 	externalMuteStatus: "Spotify muted in Windows",
 	"Статистика":       "Statistics", "Сегодня": "Today", "Последние 7 дней": "Last 7 days", "Последние 30 дней": "Last 30 days", "За всё время": "Lifetime", "История по дням начинается с Beta 31. Старые итоги сохранены.": "Daily history starts in Beta 31. Legacy totals are preserved.", "Восстановление звука": "Audio recovery", "Отключить защиту и восстановить звук в ранее заглушённых AdShh аудиосессиях?": "Disable protection and restore sound in sessions previously muted by AdShh?",
 	"Нажмите + в Spotify": "Click + in Spotify", "Лайк не подтверждён": "Like not confirmed",

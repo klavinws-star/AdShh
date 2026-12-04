@@ -141,9 +141,9 @@ func nativePopupMenu() {
 		user32.NewProc("SetMenuInfo").Call(h, uintptr(unsafe.Pointer(&mi)))
 	}
 	app.mu.Lock()
-	enabled, status, count, compat, cue, mascot := app.cfg.Enabled, app.status, app.cfg.Count, app.cfg.Compatibility, !app.cfg.AdCueOff, !app.cfg.MascotOff
+	enabled, status, count, compat, cue, mascot, autoUpdate := app.cfg.Enabled, app.status, app.cfg.Count, app.cfg.Compatibility, !app.cfg.AdCueOff, !app.cfg.MascotOff, app.cfg.AutoUpdateCheck
 	app.mu.Unlock()
-	rows := atelierMenuRows(enabled, regAutoIsOn(), compat, status, fmt.Sprintf(tr("Рекламных блоков: %d"), count), cue, mascot)
+	rows := atelierMenuRows(enabled, regAutoIsOn(), compat, status, fmt.Sprintf(tr("Рекламных блоков: %d"), count), cue, mascot, autoUpdate)
 	rows = editionRows(rows, liteEdition)
 	activeMenuRows = map[uint16]atelierMenuRow{}
 	var pt point

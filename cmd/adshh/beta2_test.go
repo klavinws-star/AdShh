@@ -8,10 +8,10 @@ import (
 func TestCompactSettingsMenu(t *testing.T) {
 	full := atelierMenuRows(true, true, false, "playing", "367")
 	compact := dashboardMenuRows(full)
-	if menuHeightFor(compact) >= 290 || menuHeightFor(full) >= 360 {
+	if menuHeightFor(compact) >= 318 || menuHeightFor(full) >= 388 {
 		t.Fatalf("oversized menu %d / %d", menuHeightFor(compact), menuHeightFor(full))
 	}
-	want := []uint16{102, 103, 201, 105, 106, 107, 108, 205, 104}
+	want := []uint16{102, 103, 201, 105, 106, 107, 108, 113, 205, 104}
 	if len(compact) != len(want) {
 		t.Fatal(compact)
 	}
@@ -24,7 +24,7 @@ func TestCompactSettingsMenu(t *testing.T) {
 			t.Fatal(r)
 		}
 	}
-	if len(full) != 13 {
+	if len(full) != 14 {
 		t.Fatal("tray rows mutated")
 	}
 	if menuStep(compact, 103, 1) != 105 {

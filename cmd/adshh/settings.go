@@ -9,6 +9,7 @@ import (
 )
 
 type options struct {
+	AutoUpdateCheck  bool                       `json:"auto_update_check,omitempty"`
 	MascotOff        bool                       `json:"mascot_off"`
 	AdCueOff         bool                       `json:"ad_cue_off"`
 	DetectionModeSet bool                       `json:"detection_mode_set"`
@@ -68,7 +69,7 @@ func decodeSettings(b []byte) (options, error) {
 	if obj == nil {
 		return c, fmt.Errorf("settings must be an object")
 	}
-	for _, k := range []string{"enabled", "muted_ads", "quiet_seconds", "quiet_millis", "compatibility_mode", "first_run_done", "detection_mode_set", "ad_cue_off", "mascot_off"} {
+	for _, k := range []string{"enabled", "muted_ads", "quiet_seconds", "quiet_millis", "compatibility_mode", "first_run_done", "detection_mode_set", "ad_cue_off", "mascot_off", "auto_update_check"} {
 		if v, ok := obj[k]; ok && string(v) == "null" {
 			return c, fmt.Errorf("null setting: %s", k)
 		}

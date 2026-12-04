@@ -34,7 +34,7 @@ func menuTitle() string {
 	if liteEdition {
 		return "AdShh Lite"
 	}
-	return "Настройки"
+	return tr("Настройки")
 }
 
 func showRequested() bool {
