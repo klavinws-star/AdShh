@@ -1,7 +1,8 @@
-﻿param([switch]$Uninstall,[switch]$SmokeTest)
+﻿param([switch]$Uninstall,[switch]$SmokeTest,[string]$PreviewPath)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName System.Windows.Forms,System.Drawing
 [Windows.Forms.Application]::EnableVisualStyles()
+try{[Windows.Forms.Application]::SetCompatibleTextRenderingDefault($false)}catch{}
 $root=$PSScriptRoot
 $dir=Join-Path $env:LOCALAPPDATA 'AdShh'
 $target=Join-Path $dir 'AdShh.exe'
@@ -15,50 +16,95 @@ $run=(Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -Na
 $approval=(Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run' -Name AdShh -ErrorAction SilentlyContinue).AdShh
 $startup=($run -eq ('"'+$target+'" --background')) -and (-not $approval -or $approval[0] -notin 3,7)
 function Color($hex){[Drawing.ColorTranslator]::FromHtml($hex)}
+$bg='#181D19';$surface='#242C25';$border='#3C493D';$cream='#F0E9D7';$muted='#A9B6A7';$accent='#C6D5B0'
 $f=New-Object Windows.Forms.Form
-$f.Text='AdShh - Установка';$f.ClientSize=[Drawing.Size]::new(524,390)
-$f.StartPosition='CenterScreen';$f.FormBorderStyle='FixedDialog';$f.MaximizeBox=$false
-$f.AutoScaleMode='Dpi';$f.Font=[Drawing.Font]::new('Segoe UI',10)
-$f.BackColor=Color '#202421';$f.ForeColor=Color '#EDEFE9'
+$f.Text='AdShh | Setup';$f.ClientSize=[Drawing.Size]::new(740,570)
+$f.StartPosition='CenterScreen';$f.FormBorderStyle='FixedDialog';$f.MaximizeBox=$false;$f.MinimizeBox=$false
+$f.AutoScaleDimensions=[Drawing.SizeF]::new(96,96);$f.AutoScaleMode='Dpi';$f.Font=[Drawing.Font]::new('Segoe UI',10)
+$f.BackColor=Color $bg;$f.ForeColor=Color $cream
 $f.Icon=[Drawing.Icon]::new((Join-Path $root 'Setup.ico'))
-function Label($text,$x,$y,$w,$h,$size,$color){
+if(-not ('AdShhSetupTheme' -as [type])){Add-Type -TypeDefinition 'using System; using System.Runtime.InteropServices; public class AdShhSetupTheme { [DllImport("dwmapi.dll")] public static extern int DwmSetWindowAttribute(IntPtr h,int a,ref int v,int n); }'}; $f.Add_HandleCreated({try{[int]$dark=1;[void][AdShhSetupTheme]::DwmSetWindowAttribute($f.Handle,20,[ref]$dark,4)}catch{}})
+function Panel($parent,$x,$y,$w,$h,$hex){
+ $p=New-Object Windows.Forms.Panel
+ $p.SetBounds($x,$y,$w,$h);$p.BackColor=Color $hex;$parent.Controls.Add($p);return $p
+}
+function Label($parent,$text,$x,$y,$w,$h,$size,$hex,[switch]$Bold){
  $l=New-Object Windows.Forms.Label
- $l.Text=$text;$l.Location=[Drawing.Point]::new($x,$y);$l.Size=[Drawing.Size]::new($w,$h)
- $l.Font=[Drawing.Font]::new('Segoe UI',$size);$l.ForeColor=Color $color
- $f.Controls.Add($l);return $l
+ $l.Text=$text;$l.SetBounds($x,$y,$w,$h);$l.ForeColor=Color $hex
+ $style=if($Bold){[Drawing.FontStyle]::Bold}else{[Drawing.FontStyle]::Regular}
+ $l.Font=[Drawing.Font]::new('Segoe UI',$size,$style);$l.BackColor=[Drawing.Color]::Transparent
+ $parent.Controls.Add($l);return $l
 }
 function Button($text,$x,$y,$w,$primary){
  $b=New-Object Windows.Forms.Button
- $b.Text=$text;$b.Location=[Drawing.Point]::new($x,$y);$b.Size=[Drawing.Size]::new($w,40)
- $b.FlatStyle='Flat';$b.FlatAppearance.BorderSize=0;$b.Cursor=[Windows.Forms.Cursors]::Hand
- if($primary){$b.BackColor=Color '#C4D6BF';$b.ForeColor=Color '#202421'}else{$b.BackColor=Color '#343C36';$b.ForeColor=$f.ForeColor}
+ $b.Text=$text;$b.SetBounds($x,$y,$w,43)
+ $b.FlatStyle='Flat';$b.Cursor=[Windows.Forms.Cursors]::Hand
+ $b.Font=[Drawing.Font]::new('Segoe UI Semibold',10)
+ if($primary){$b.BackColor=Color $accent;$b.ForeColor=Color $bg;$b.FlatAppearance.BorderSize=0;$b.FlatAppearance.MouseOverBackColor=Color '#D9E4C9'}
+ else{$b.BackColor=Color $surface;$b.ForeColor=Color $cream;$b.FlatAppearance.BorderColor=Color $border;$b.FlatAppearance.MouseOverBackColor=Color '#344235'}
  $f.Controls.Add($b);return $b
 }
-
+$side=Panel $f 0 0 218 570 '#222B23'
+$null=Panel $f 217 0 1 570 $border
 $pic=New-Object Windows.Forms.PictureBox
-$pic.Location=[Drawing.Point]::new(24,25);$pic.Size=[Drawing.Size]::new(64,64)
-$pic.SizeMode='Zoom';$pic.Image=$f.Icon.ToBitmap();$f.Controls.Add($pic)
-$null=Label 'AdShh' 105 24 390 40 23 '#EDEFE9'
-$null=Label 'Тихая музыка. Установка и обслуживание.' 107 69 390 25 10 '#AAB7AC'
-$null=Label ('Пакет: '+$release+'  |  Сейчас: '+$actual) 26 111 478 30 10 '#C4D6BF'
-$null=Label 'Приложение устанавливается для текущего пользователя. Настройки и статистика сохраняются.' 26 148 478 54 10 '#D4DCD3'
-$check=New-Object Windows.Forms.CheckBox
-$check.Text='Запускать AdShh вместе с Windows';$check.Location=[Drawing.Point]::new(26,209)
-$check.Size=[Drawing.Size]::new(470,30);$check.Checked=$startup;$check.Enabled=$hasPackage -and -not $Uninstall;$f.Controls.Add($check)
-$status=Label 'Без прав администратора. Пакет пока не подписан.' 26 252 478 47 10 '#AAB7AC'
-$install=Button $(if($installed){'Обновить / восстановить'}else{'Установить'}) 26 324 232 $true
-$rollback=Button 'Откат' 269 324 104 $false
-$remove=Button 'Удалить' 384 324 114 $false
+$pic.SetBounds(27,48,96,96);$pic.SizeMode='Zoom';$pic.Image=[Drawing.Image]::FromFile((Join-Path $root 'SetupLogo.png'));$pic.BackColor=[Drawing.Color]::Transparent;$side.Controls.Add($pic)
+$null=Label $side 'AdShh' 24 163 175 47 29 $cream -Bold
+$null=Label $side 'Музыка.' 27 216 172 29 15 $cream
+$null=Label $side 'Без лишнего шума.' 27 247 179 56 13 $muted
+$null=Panel $side 27 331 158 1 $border
+$null=Label $side 'ЕДИНЫЙ ДВИЖОК' 27 348 177 20 9 $accent -Bold
+$null=Label $side 'Две редакции.\nОдна технология\nзаглушения рекламы.'.Replace('\n',"`n") 27 378 170 88 11 $muted
+$null=Label $side 'WINDOWS  •  X64' 27 524 179 24 9 $muted -Bold
+$null=Label $f 'УСТАНОВКА  /  НАСТРОЙКА' 244 24 340 22 9 $accent -Bold
+$null=Label $f 'Настройте AdShh' 242 52 475 43 23 $cream -Bold
+$null=Label $f ('Версия '+$release+'  ·  '+$(if($installed){'Установлено: '+$actual}else{'Новая установка'})) 245 100 468 27 10 $muted
+$null=Label $f '01   РЕДАКЦИЯ' 245 136 440 23 10 $accent -Bold
+$editionPath=Join-Path $dir 'edition.txt'
+$edition=if((Test-Path $editionPath) -and ((Get-Content $editionPath -Raw).Trim() -eq 'Lite')){'Lite'}else{'Full'}
+$cards=Panel $f 244 166 468 128 $bg
+# Radio buttons remain in the same container for keyboard and accessibility.
+function EditionCard($name,$description,$x){
+ $r=New-Object Windows.Forms.RadioButton
+ $r.Appearance='Button';$r.FlatStyle='Flat';$r.FlatAppearance.BorderSize=1;$r.FlatAppearance.BorderColor=Color $border
+ $r.FlatAppearance.CheckedBackColor=Color '#364637';$r.FlatAppearance.MouseOverBackColor=Color '#303B31'
+ $r.BackColor=Color $surface;$r.ForeColor=Color $cream;$r.TextAlign='TopLeft';$r.Padding=[Windows.Forms.Padding]::new(13,10,9,0)
+ $r.Font=[Drawing.Font]::new('Segoe UI Semibold',11);$r.Text=$name;$r.AccessibleName=$name+' - '+$description
+ $r.SetBounds($x,0,226,123);$r.Cursor=[Windows.Forms.Cursors]::Hand;$cards.Controls.Add($r)
+ return $r
+}
+$full=EditionCard 'Full' 'Плеер, обложки, статистика' 0
+$lite=EditionCard 'Lite' 'Только заглушение, работа в трее' 242
+$full.Text="Full`n`nПлеер, обложки,`nстатистика"
+$lite.Text="Lite`n`nЗаглушение рекламы.`nМеню в трее."
+function RefreshCards { foreach($r in @($full,$lite)){$r.FlatAppearance.BorderColor=Color $(if($r.Checked){$accent}else{$border})} }
+$full.Add_CheckedChanged({RefreshCards});$lite.Add_CheckedChanged({RefreshCards})
+$lite.Checked=$edition -eq 'Lite';$full.Checked=-not $lite.Checked;RefreshCards
+$full.Enabled=$hasPackage -and -not $Uninstall;$lite.Enabled=$full.Enabled
+$null=Label $f '02   ПАРАМЕТРЫ' 245 309 440 23 10 $accent -Bold
+function Option($title,$y,$checked){
+ $c=New-Object Windows.Forms.CheckBox
+ $c.Text=$title;$c.SetBounds(245,$y,466,30);$c.Checked=$checked;$c.ForeColor=Color $cream
+ $c.FlatStyle='Flat';$c.FlatAppearance.BorderColor=Color $accent;$c.FlatAppearance.CheckedBackColor=Color $accent;$c.Cursor=[Windows.Forms.Cursors]::Hand;$c.Enabled=$hasPackage -and -not $Uninstall;$f.Controls.Add($c);return $c
+}
+$check=Option 'Запускать вместе с Windows' 340 $startup
+$desktop=Option 'Создать ярлык на рабочем столе' 375 $(if($installed){Test-Path (Join-Path ([Environment]::GetFolderPath('DesktopDirectory')) 'AdShh.lnk')}else{$true})
+$launch=Option 'Запустить после установки в трее' 410 $true
+$null=Panel $f 244 453 468 1 $border
+$status=Label $f 'Без прав администратора. Пакет не подписан.' 245 465 468 26 9 $muted
+$install=Button $(if($installed){'Обновить / установить'}else{'Установить AdShh'}) 244 509 240 $true
+$rollback=Button 'Откат' 494 509 100 $false
+$remove=Button 'Удалить' 604 509 108 $false
 $install.Enabled=$hasPackage -and -not $Uninstall
 $rollback.Enabled=$installed -and $hasBackup -and -not $Uninstall
 $remove.Enabled=$installed
 if($Uninstall){$status.Text='Удаление сохранит настройки и статистику.';$f.AcceptButton=$remove}else{$f.AcceptButton=$install}
+
 function Execute($action){
- $install.Enabled=$false;$rollback.Enabled=$false;$remove.Enabled=$false;$check.Enabled=$false
+ $install.Enabled=$false;$rollback.Enabled=$false;$remove.Enabled=$false;$check.Enabled=$false;$full.Enabled=$false;$lite.Enabled=$false;$desktop.Enabled=$false;$launch.Enabled=$false
  $status.Text='Выполняется операция...';$f.Refresh()
  try{
   switch($action){
-   'install'{& (Join-Path $root 'Install.ps1') -Startup $(if($check.Checked){'On'}else{'Off'})|Out-Null}
+   'install'{& (Join-Path $root 'Install.ps1') -Startup $(if($check.Checked){'On'}else{'Off'}) -Edition $(if($lite.Checked){'Lite'}else{'Full'}) -DesktopShortcut $(if($desktop.Checked){'On'}else{'Off'}) -NoLaunch:(!$launch.Checked)|Out-Null}
    'rollback'{& (Join-Path $root 'Install.ps1') -Rollback|Out-Null}
    'remove'{& (Join-Path $root 'Uninstall.ps1') -Confirm:$false|Out-Null}
   }
@@ -68,7 +114,7 @@ function Execute($action){
  }catch{
   $status.Text='Операция не завершена.'
   [void][Windows.Forms.MessageBox]::Show($f,$_.Exception.Message,'AdShh','OK','Error')
-  $install.Enabled=$hasPackage -and -not $Uninstall;$rollback.Enabled=$installed -and $hasBackup -and -not $Uninstall;$remove.Enabled=$installed;$check.Enabled=$install.Enabled
+  $install.Enabled=$hasPackage -and -not $Uninstall;$rollback.Enabled=$installed -and $hasBackup -and -not $Uninstall;$remove.Enabled=$installed;$check.Enabled=$install.Enabled;$full.Enabled=$install.Enabled;$lite.Enabled=$install.Enabled;$desktop.Enabled=$install.Enabled;$launch.Enabled=$install.Enabled
  }
 }
 
@@ -79,6 +125,7 @@ $rollback.Add_Click({
 $remove.Add_Click({
  if([Windows.Forms.MessageBox]::Show($f,'Удалить AdShh? Настройки и статистика останутся.','AdShh','YesNo','Question') -eq 'Yes'){Execute 'remove'}
 })
+if($PreviewPath){$f.StartPosition="Manual";$f.Location=[Drawing.Point]::new(-20000,-20000);$f.ShowInTaskbar=$false;$f.Show();[Windows.Forms.Application]::DoEvents();$bmp=New-Object Drawing.Bitmap($f.Width,$f.Height);$f.DrawToBitmap($bmp,[Drawing.Rectangle]::new(0,0,$bmp.Width,$bmp.Height));$bmp.Save($PreviewPath,[Drawing.Imaging.ImageFormat]::Png);$bmp.Dispose();$pic.Image.Dispose();$f.Dispose();return}
 if($SmokeTest){
  if($f.Controls.Count -lt 9 -or $remove.Enabled -ne $installed){throw 'UI state invalid'}
  'GUI initialized; package='+$hasPackage+'; installed='+$installed+'; rollback='+$hasBackup

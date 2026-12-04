@@ -35,7 +35,7 @@ func popupMenu() {
 	app.mu.Lock()
 	enabled, status, count, compat, cue, mascot := app.cfg.Enabled, app.status, app.cfg.Count, app.cfg.Compatibility, !app.cfg.AdCueOff, !app.cfg.MascotOff
 	app.mu.Unlock()
-	atelierPopupRows = atelierMenuRows(enabled, regAutoIsOn(), compat, status, fmt.Sprintf(tr("Рекламных блоков: %d"), count), cue, mascot)
+	atelierPopupRows = editionRows(atelierMenuRows(enabled, regAutoIsOn(), compat, status, fmt.Sprintf(tr("Рекламных блоков: %d"), count), cue, mascot), liteEdition)
 	var pt point
 	user32.NewProc("GetCursorPos").Call(uintptr(unsafe.Pointer(&pt)))
 	visible, _, _ := pIsWindowVisible.Call(app.hwnd)
@@ -257,7 +257,7 @@ func paintAtelierPopup(hwnd uintptr) {
 	gdipClear.Call(g, uintptr(cBg))
 	p.surface(0, 0, menuWidth, menuHeightFor(atelierPopupRows), 12, surfacePalette{0xff222a25, atelierBase, 0xff414a40})
 	p.symbolState("settings", 17, 10, 18, "accent")
-	p.text(43, 5, 184, 28, "Настройки", 15, 600, cWhite)
+	p.text(43, 5, 184, 28, menuTitle(), 15, 600, cWhite)
 	p.rawText(235, 7, 34, 24, "v"+versionShort, 10, 400, cMuted)
 	p.divider(14, 34, menuWidth-28)
 	layout := menuLayout(atelierPopupRows)

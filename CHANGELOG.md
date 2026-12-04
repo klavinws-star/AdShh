@@ -1,3 +1,10 @@
+## 2.0.0-rc.2 — Full & Lite
+
+- Single-file graphical EXE installer; edition selection, optional startup, desktop shortcut and launch in tray.
+- Lite: shared audio detection, mute and recovery engine with a compact tray menu and no artwork worker.
+- Redesigned setup with original high-resolution icon, olive palette, DPI-aware layout and edition cards.
+- Windows 11 Sandbox RC1 install/uninstall/reinstall passed; maintainer reported successful real Spotify ad muting. RC2 verification scope and remaining limitations are documented in docs/rc2-acceptance.md.
+
 ## Post-RC 1 - Recovery module
 
 - Extract ownership journal and retry logic into internal/recovery; local regression tests passed.

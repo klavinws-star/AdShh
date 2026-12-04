@@ -1,6 +1,6 @@
 package main
 
-const version = "2.0.0-rc.1"
+const version = "2.0.0-rc.2"
 const versionShort = "2.0"
 
 func samePIDs(a, b map[uint32]bool) bool {

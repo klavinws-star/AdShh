@@ -1,4 +1,4 @@
-param([switch]$Rollback,[switch]$ValidateOnly,[string]$PayloadDirectory,[ValidateSet("Preserve","On","Off")][string]$Startup="Preserve")
+param([switch]$Rollback,[switch]$ValidateOnly,[string]$PayloadDirectory,[ValidateSet("Preserve","On","Off")][string]$Startup="Preserve",[ValidateSet("Preserve","Full","Lite")][string]$Edition="Preserve",[ValidateSet("Preserve","On","Off")][string]$DesktopShortcut="Preserve",[switch]$NoLaunch)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'Lifecycle.ps1')
 $dir=Join-Path $env:LOCALAPPDATA 'AdShh'
@@ -12,7 +12,7 @@ if($Rollback){$src=$backup;$hashPath=$backupHash}else{
 }
 $expected=Test-AdShhPackage $src $hashPath
 
-foreach($name in @('Install.ps1','Lifecycle.ps1','Uninstall.ps1','Uninstall.cmd','Rollback.cmd','Update.ps1','UpdateTrust.ps1','Setup.ps1','Setup.cmd','Setup.ico','NativeHost.ps1')){
+foreach($name in @('Install.ps1','Lifecycle.ps1','Uninstall.ps1','Uninstall.cmd','Rollback.cmd','Update.ps1','UpdateTrust.ps1','Setup.ps1','Setup.cmd','Setup.ico','SetupLogo.png','NativeHost.ps1')){
  if(-not(Test-Path -LiteralPath (Join-Path $PSScriptRoot $name) -PathType Leaf)){throw "Missing installer component: $name"}
 }
 . (Join-Path $PSScriptRoot 'NativeHost.ps1')
@@ -39,8 +39,12 @@ try {
  $programs=[Environment]::GetFolderPath('Programs')
  $shell=New-Object -ComObject WScript.Shell
  $shortcut=$shell.CreateShortcut((Join-Path $programs 'AdShh.lnk'))
- $shortcut.TargetPath=$target;$shortcut.WorkingDirectory=$dir;$shortcut.Save()
- foreach($name in @('Install.ps1','Lifecycle.ps1','Uninstall.ps1','Uninstall.cmd','Rollback.cmd','Update.ps1','UpdateTrust.ps1','Setup.ps1','Setup.cmd','Setup.ico','NativeHost.ps1')){
+ $shortcut.TargetPath=$target;$shortcut.Arguments="--show";$shortcut.WorkingDirectory=$dir;$shortcut.Save()
+ if($Edition -ne "Preserve"){Set-Content -LiteralPath (Join-Path $dir "edition.txt") -Value $Edition -Encoding ASCII}
+ $desktop=Join-Path ([Environment]::GetFolderPath("DesktopDirectory")) "AdShh.lnk"
+ if($DesktopShortcut -eq "On"){$ds=$shell.CreateShortcut($desktop);$ds.TargetPath=$target;$ds.Arguments="--show";$ds.WorkingDirectory=$dir;$ds.Save()}
+ if($DesktopShortcut -eq "Off" -and (Test-Path $desktop)){if($shell.CreateShortcut($desktop).TargetPath -eq $target){Remove-Item -LiteralPath $desktop -Force}}
+ foreach($name in @('Install.ps1','Lifecycle.ps1','Uninstall.ps1','Uninstall.cmd','Rollback.cmd','Update.ps1','UpdateTrust.ps1','Setup.ps1','Setup.cmd','Setup.ico','SetupLogo.png','NativeHost.ps1')){
   $from=Join-Path $PSScriptRoot $name;$to=Join-Path $dir $name
   if($from -ne $to){Copy-Item -LiteralPath $from -Destination $to -Force}
  }
@@ -67,4 +71,4 @@ try {
  else{Unregister-AdShhNativeHost $dir}
  Write-Output "Installed: $target"
 }finally{$lock.Dispose()}
-Start-Process -FilePath $target -ArgumentList '--background'
+if(-not $NoLaunch){Start-Process -FilePath $target -ArgumentList '--background'}

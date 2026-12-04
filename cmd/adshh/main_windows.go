@@ -650,7 +650,11 @@ func notify(cmd uintptr) bool {
 		d.Icon = app.icon
 	}
 	app.mu.Lock()
-	label := "AdShh · " + tr(app.status)
+	brand := "AdShh"
+	if liteEdition {
+		brand = "AdShh Lite"
+	}
+	label := brand + " · " + tr(app.status)
 	app.mu.Unlock()
 	copy(d.Tip[:], syscall.StringToUTF16(label))
 	ok, _, _ := shell32.NewProc("Shell_NotifyIconW").Call(cmd, uintptr(unsafe.Pointer(&d)))
@@ -663,7 +667,13 @@ func notify(cmd uintptr) bool {
 	return ok != 0
 }
 
-func showDashboard() { openFlyout(false) }
+func showDashboard() {
+	if liteEdition {
+		popupMenu()
+		return
+	}
+	openFlyout(false)
+}
 func onCommand(id uint16) {
 	oldModal := popupMenuActive
 	popupMenuActive = true
@@ -1008,7 +1018,11 @@ func wndProc(hwnd uintptr, m uint32, w, l uintptr) uintptr {
 	case WM_USER_TRAY:
 		if l == WM_LBUTTONUP {
 			closeAtelierPopup(false)
-			openFlyout(true)
+			if liteEdition {
+				popupMenu()
+			} else {
+				openFlyout(true)
+			}
 		} else if l == WM_RBUTTONUP || l == 0x007B {
 			popupMenu()
 		}
@@ -1088,6 +1102,7 @@ func launch() {
 	initAtelierArt()
 	defer closeAtelierArt()
 	loadConfig()
+	loadEdition()
 	// Acquire the single-instance lock before changing any startup settings.
 	// In particular, launching an update while an older copy is running must
 	// never redirect the registered startup command prematurely.
@@ -1102,6 +1117,13 @@ func launch() {
 		// Never silently display an old instance when a user launches the new
 		// binary. This would make a failed upgrade look like a successful one.
 		other, _, _ := user32.NewProc("FindWindowW").Call(uintptr(unsafe.Pointer(className)), 0)
+		if other != 0 && showRequested() {
+			user32.NewProc("PostMessageW").Call(other, WM_USER_SHOW, 0, 0)
+			if handle != 0 {
+				pCloseHandle.Call(handle)
+			}
+			return
+		}
 		if other != 0 {
 			user32.NewProc("MessageBoxW").Call(other,
 				uintptr(unsafe.Pointer(utf16(tr("AdShh уже запущен. Закрой предыдущую версию через значок возле часов Windows и запусти этот файл снова.")))),
@@ -1230,7 +1252,9 @@ func launch() {
 	mediaCtx, mediaCancel := context.WithCancel(context.Background())
 	defer mediaCancel()
 	go mediaWorker(mediaCtx, hwnd)
-	go artworkWorker(mediaCtx, hwnd)
+	if !liteEdition {
+		go artworkWorker(mediaCtx, hwnd)
+	}
 	var m msg
 	for {
 		r, _, _ := user32.NewProc("GetMessageW").Call(uintptr(unsafe.Pointer(&m)), 0, 0, 0)

@@ -9,9 +9,9 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 <br>
 
-<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip"><img src="docs/media/action-download.svg" width="230" alt="Скачать RC 1"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.svg" width="230" alt="Демонстрация"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.svg" width="230" alt="Архитектура"></a>
+<a href="https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.2/AdShh-Setup.exe"><img src="docs/media/action-download.svg" width="230" alt="Скачать AdShh Setup"></a> &nbsp; <a href="https://klavinws-star.github.io/AdShh/"><img src="docs/media/action-demo.svg" width="230" alt="Демонстрация"></a> &nbsp; <a href="docs/architecture/overview.md"><img src="docs/media/action-architecture.svg" width="230" alt="Архитектура"></a>
 
-<sub>2.0 RC 1 &nbsp; / &nbsp; Windows 11 x64 (проверено) &nbsp; / &nbsp; 5,7 МБ &nbsp; / &nbsp; Preview</sub>
+<sub>2.0 RC 2 &nbsp; / &nbsp; Windows 11 x64 &nbsp; / &nbsp; Full + Lite &nbsp; / &nbsp; EXE</sub>
 
 [Расширение Chrome / Edge](#03--adshh-browser) &nbsp; · &nbsp; [English](README.en.md) &nbsp; · &nbsp; [История разработки](docs/development/milestones.md) &nbsp; · &nbsp; [Архитектура](docs/architecture/overview.md)
 
@@ -62,17 +62,19 @@ AdShh — компактный аудиоассистент для Windows.<br>
 
 ## 04 / Установка
 
-![Три шага установки](docs/media/install-guide.svg)
+![Новый установщик AdShh](docs/media/setup-rc2.png)
 
-**[Скачать ZIP для Windows x64](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-windows-x64.zip)**
+**[Скачать AdShh-Setup.exe](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.2/AdShh-Setup.exe)**
 
-1. Распакуйте архив полностью.
-2. Запустите `Setup.cmd`.
-3. Следуйте инструкциям установщика.
+1. Откройте скачанный EXE.
+2. Выберите Full (плеер и обложки) или Lite (компактное меню в трее).
+3. Настройте автозапуск, ярлык и запуск после установки.
 
-<sub>Предварительная сборка без цифровой подписи. Не отключайте защиту Windows. [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.1/AdShh-2.0.0-rc.1-SHA256SUMS.txt) · [Безопасность](SECURITY.md)</sub>
+Обе редакции используют общий аудиодвижок. Установка для текущего пользователя, без прав администратора.
 
-<br>
+[Результаты тестирования и ограничения RC 2](docs/rc2-acceptance.md) · [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.2/SHA256SUMS.txt) · [Безопасность](SECURITY.md)
+
+Пакет не подписан. Не отключайте защиту Windows.
 
 ## 05 / Архитектура
 
