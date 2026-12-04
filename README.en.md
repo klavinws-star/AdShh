@@ -7,9 +7,9 @@
 AdShh is a native Windows audio companion that mutes Spotify ad breaks<br>
 and restores audio when music resumes.
 
-**[Download AdShh](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.2/AdShh-Setup.exe)** &nbsp; · &nbsp; **[Interactive demo](https://klavinws-star.github.io/AdShh/)**
+**[Download AdShh](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe)** &nbsp; · &nbsp; **[Interactive demo](https://klavinws-star.github.io/AdShh/)**
 
-<sub>2.0 RC 2 &nbsp; / &nbsp; Windows 11 x64 &nbsp; / &nbsp; Full + Lite &nbsp; / &nbsp; EXE</sub>
+<sub>2.0 Stable &nbsp; / &nbsp; Windows 11 x64 &nbsp; / &nbsp; Full + Lite &nbsp; / &nbsp; EXE</sub>
 
 [Chrome / Edge extension](#03--adshh-browser) &nbsp; · &nbsp; [Русский](README.md) &nbsp; · &nbsp; [Architecture](docs/architecture/overview.md) &nbsp; · &nbsp; [Development milestones](docs/development/milestones.md)
 
@@ -64,15 +64,15 @@ Extract the ZIP, open `chrome://extensions` or `edge://extensions`, enable Devel
 
 ## 04 / Installation
 
-![New AdShh installer](docs/media/setup-rc2.png)
+![New AdShh installer](docs/media/setup-2.0.png)
 
-1. [Download AdShh-Setup.exe](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.2/AdShh-Setup.exe).
+1. [Download AdShh-Setup.exe](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/AdShh-Setup.exe).
 2. Select Full (player and artwork) or Lite (compact tray menu).
 3. Choose startup, desktop shortcut and launch options.
 
 Both editions share the same audio engine. Per-user installation, no administrator privileges required.
 
-[QA evidence and RC 2 limitations](docs/rc2-acceptance.md) · [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0-rc.2/SHA256SUMS.txt) · [Security](SECURITY.md)
+[QA evidence and 2.0 limitations](docs/2.0-acceptance.md) · [SHA-256](https://github.com/klavinws-star/AdShh/releases/download/v2.0.0/SHA256SUMS.txt) · [Security](SECURITY.md)
 
 Unsigned package. Do not disable Windows security.
 

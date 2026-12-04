@@ -1,3 +1,9 @@
+## 2.0.0 — Full & Lite
+
+- First stable-channel Windows x64 release after maintainer-reported real ad muting in Full and Lite, including Lite on the primary and sandbox Windows systems.
+- Same shared engine and setup functionality as RC2; stable version metadata and refreshed release documentation.
+- See docs/2.0-acceptance.md for verified scope and remaining limitations.
+
 ## 2.0.0-rc.2 — Full & Lite
 
 - Single-file graphical EXE installer; edition selection, optional startup, desktop shortcut and launch in tray.
